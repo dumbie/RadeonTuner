@@ -921,6 +921,31 @@
                                         <Border Margin="0,10,0,0" CornerRadius="2" Height="2" Background="{ThemeResource ThemeBackgroundDarkBrush}" Opacity="0.30"/>
 
                                         <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                            <Image Source="{ThemeResource ThemeImageInformation}" Width="24" Height="24" ToolTipService.ToolTip="Adjust the voltage curve of the GPU, a lower voltage increases performance."/>
+                                            <TextBlock Margin="10,0,0,0" Text="Voltage Curve" VerticalAlignment="Center"/>
+                                            <TextBlock Margin="5,0,0,0" x:Name="textblock_Power_VoltageCurve_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>
+                                        </StackPanel>
+                                        <Grid Margin="0,5,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBox Grid.Column="0" x:Name="textbox_Power_Voltage1" Text="{Binding ElementName=slider_Power_Voltage1, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <Slider Grid.Column="1" x:Name="slider_Power_Voltage1" Margin="10,0,10,0" ValueChanged="slider_Power_VoltageCurve_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
+                                            <TextBox Grid.Column="2" x:Name="textbox_Power_Voltage2" Text="{Binding ElementName=slider_Power_Voltage2, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <Slider Grid.Column="3" x:Name="slider_Power_Voltage2" Margin="10,0,10,0" ValueChanged="slider_Power_VoltageCurve_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
+                                            <TextBox Grid.Column="4" x:Name="textbox_Power_Voltage3" Text="{Binding ElementName=slider_Power_Voltage3, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <Slider Grid.Column="5" x:Name="slider_Power_Voltage3" Margin="10,0,10,0" ValueChanged="slider_Power_VoltageCurve_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
+                                        </Grid>
+
+                                        <Border Margin="0,10,0,0" CornerRadius="2" Height="2" Background="{ThemeResource ThemeBackgroundDarkBrush}" Opacity="0.30"/>
+
+                                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
                                             <Image Source="{ThemeResource ThemeImageInformation}" Width="24" Height="24" ToolTipService.ToolTip="Adjust the Thermal Design Current (TDC) limit of a GPU, a higher TDC limit increases performance."/>
                                             <TextBlock Margin="10,0,0,0" Text="TDC Limit" VerticalAlignment="Center"/>
                                             <TextBlock Margin="5,0,0,0" x:Name="textblock_Power_TDC_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>

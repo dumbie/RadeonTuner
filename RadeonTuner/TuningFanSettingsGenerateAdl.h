@@ -219,6 +219,66 @@ namespace winrt::RadeonTuner::implementation
 			}
 			catch (...) {}
 
+			//Power Voltage Curve 1
+			try
+			{
+				auto defaultValue = Adl_Overdrive8_Load_Default(gpuAdapterIndex, ADLOD8SettingId::OD8_GFXCLK_VOLTAGE1);
+				auto settingValue = Adl_Overdrive8_Load_Value(gpuAdapterIndex, ADLOD8SettingId::OD8_GFXCLK_VOLTAGE1);
+				if (defaultValue.has_value() && settingValue.has_value())
+				{
+					if (defaultValue.value().IsSupported())
+					{
+						tuningFanSettings.PowerVoltage1.Current = settingValue.value();
+						tuningFanSettings.PowerVoltage1.Default = defaultValue.value().defaultValue;
+						tuningFanSettings.PowerVoltage1.Minimum = defaultValue.value().minValue;
+						tuningFanSettings.PowerVoltage1.Maximum = defaultValue.value().maxValue;
+						tuningFanSettings.PowerVoltage1.Step = 1;
+						tuningFanSettings.PowerVoltage1.Support = true;
+					}
+				}
+			}
+			catch (...) {}
+
+			//Power Voltage Curve 2
+			try
+			{
+				auto defaultValue = Adl_Overdrive8_Load_Default(gpuAdapterIndex, ADLOD8SettingId::OD8_GFXCLK_VOLTAGE2);
+				auto settingValue = Adl_Overdrive8_Load_Value(gpuAdapterIndex, ADLOD8SettingId::OD8_GFXCLK_VOLTAGE2);
+				if (defaultValue.has_value() && settingValue.has_value())
+				{
+					if (defaultValue.value().IsSupported())
+					{
+						tuningFanSettings.PowerVoltage2.Current = settingValue.value();
+						tuningFanSettings.PowerVoltage2.Default = defaultValue.value().defaultValue;
+						tuningFanSettings.PowerVoltage2.Minimum = defaultValue.value().minValue;
+						tuningFanSettings.PowerVoltage2.Maximum = defaultValue.value().maxValue;
+						tuningFanSettings.PowerVoltage2.Step = 1;
+						tuningFanSettings.PowerVoltage2.Support = true;
+					}
+				}
+			}
+			catch (...) {}
+
+			//Power Voltage Curve 3
+			try
+			{
+				auto defaultValue = Adl_Overdrive8_Load_Default(gpuAdapterIndex, ADLOD8SettingId::OD8_GFXCLK_VOLTAGE3);
+				auto settingValue = Adl_Overdrive8_Load_Value(gpuAdapterIndex, ADLOD8SettingId::OD8_GFXCLK_VOLTAGE3);
+				if (defaultValue.has_value() && settingValue.has_value())
+				{
+					if (defaultValue.value().IsSupported())
+					{
+						tuningFanSettings.PowerVoltage3.Current = settingValue.value();
+						tuningFanSettings.PowerVoltage3.Default = defaultValue.value().defaultValue;
+						tuningFanSettings.PowerVoltage3.Minimum = defaultValue.value().minValue;
+						tuningFanSettings.PowerVoltage3.Maximum = defaultValue.value().maxValue;
+						tuningFanSettings.PowerVoltage3.Step = 1;
+						tuningFanSettings.PowerVoltage3.Support = true;
+					}
+				}
+			}
+			catch (...) {}
+
 			//Power TDC
 			try
 			{

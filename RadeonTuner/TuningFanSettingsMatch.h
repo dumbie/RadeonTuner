@@ -44,6 +44,21 @@ namespace winrt::RadeonTuner::implementation
 				if (settingsProfile.PowerVoltage.Current.value() != settingsAdl.PowerVoltage.Current.value()) { return false; }
 			}
 
+			if (settingsProfile.PowerVoltage1.Current.has_value() && settingsAdl.PowerVoltage1.Current.has_value() && settingsAdl.PowerVoltage1.Support)
+			{
+				if (settingsProfile.PowerVoltage1.Current.value() != settingsAdl.PowerVoltage1.Current.value()) { return false; }
+			}
+
+			if (settingsProfile.PowerVoltage2.Current.has_value() && settingsAdl.PowerVoltage2.Current.has_value() && settingsAdl.PowerVoltage2.Support)
+			{
+				if (settingsProfile.PowerVoltage2.Current.value() != settingsAdl.PowerVoltage2.Current.value()) { return false; }
+			}
+
+			if (settingsProfile.PowerVoltage3.Current.has_value() && settingsAdl.PowerVoltage3.Current.has_value() && settingsAdl.PowerVoltage3.Support)
+			{
+				if (settingsProfile.PowerVoltage3.Current.value() != settingsAdl.PowerVoltage3.Current.value()) { return false; }
+			}
+
 			if (settingsProfile.PowerTDC.Current.has_value() && settingsAdl.PowerTDC.Current.has_value() && settingsAdl.PowerTDC.Support)
 			{
 				if (settingsProfile.PowerTDC.Current.value() != settingsAdl.PowerTDC.Current.value()) { return false; }

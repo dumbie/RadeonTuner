@@ -90,6 +90,24 @@ namespace winrt::RadeonTuner::implementation
 				slider_Power_Voltage().Value(tuningFanSettings.PowerVoltage.Get(settingType).value());
 			}
 
+			//Power Voltage Curve 1
+			if (tuningFanSettings.PowerVoltage1.Get(settingType).has_value())
+			{
+				slider_Power_Voltage1().Value(tuningFanSettings.PowerVoltage1.Get(settingType).value());
+			}
+
+			//Power Voltage Curve 2
+			if (tuningFanSettings.PowerVoltage2.Get(settingType).has_value())
+			{
+				slider_Power_Voltage2().Value(tuningFanSettings.PowerVoltage2.Get(settingType).value());
+			}
+
+			//Power Voltage Curve 3
+			if (tuningFanSettings.PowerVoltage3.Get(settingType).has_value())
+			{
+				slider_Power_Voltage3().Value(tuningFanSettings.PowerVoltage3.Get(settingType).value());
+			}
+
 			//Power TDC
 			if (tuningFanSettings.PowerTDC.Get(settingType).has_value())
 			{

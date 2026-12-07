@@ -249,6 +249,62 @@ namespace winrt::RadeonTuner::implementation
 				slider_Power_Voltage().IsEnabled(false);
 			}
 
+			//Power Voltage Curve
+			if (tuningFanSettings.PowerVoltage1.Support && tuningFanSettings.PowerVoltage1.Get(settingType, true).has_value())
+			{
+				//Set interface
+				if (tuningFanSettings.PowerVoltage1.Minimum.has_value())
+				{
+					slider_Power_Voltage1().Minimum(tuningFanSettings.PowerVoltage1.Minimum.value());
+					slider_Power_Voltage1().Maximum(tuningFanSettings.PowerVoltage1.Maximum.value());
+					slider_Power_Voltage1().StepFrequency(tuningFanSettings.PowerVoltage1.Step.value());
+					slider_Power_Voltage1().SmallChange(tuningFanSettings.PowerVoltage1.Step.value());
+				}
+				if (tuningFanSettings.PowerVoltage2.Minimum.has_value())
+				{
+					slider_Power_Voltage2().Minimum(tuningFanSettings.PowerVoltage2.Minimum.value());
+					slider_Power_Voltage2().Maximum(tuningFanSettings.PowerVoltage2.Maximum.value());
+					slider_Power_Voltage2().StepFrequency(tuningFanSettings.PowerVoltage2.Step.value());
+					slider_Power_Voltage2().SmallChange(tuningFanSettings.PowerVoltage2.Step.value());
+				}
+				if (tuningFanSettings.PowerVoltage3.Minimum.has_value())
+				{
+					slider_Power_Voltage3().Minimum(tuningFanSettings.PowerVoltage3.Minimum.value());
+					slider_Power_Voltage3().Maximum(tuningFanSettings.PowerVoltage3.Maximum.value());
+					slider_Power_Voltage3().StepFrequency(tuningFanSettings.PowerVoltage3.Step.value());
+					slider_Power_Voltage3().SmallChange(tuningFanSettings.PowerVoltage3.Step.value());
+				}
+
+				//Get setting
+				int valueInt1 = tuningFanSettings.PowerVoltage1.Get(settingType, true).value();
+				int valueInt2 = tuningFanSettings.PowerVoltage2.Get(settingType, true).value();
+				int valueInt3 = tuningFanSettings.PowerVoltage3.Get(settingType, true).value();
+
+				//Set setting value
+				slider_Power_Voltage1().Value(valueInt1);
+				slider_Power_Voltage2().Value(valueInt2);
+				slider_Power_Voltage3().Value(valueInt3);
+
+				//Set hint value
+				std::wstring valueHint = number_to_wstring(valueInt1) + L" / " + number_to_wstring(valueInt2) + L" / " + number_to_wstring(valueInt3) + L"mV";
+				textblock_Power_VoltageCurve_Value().Text(valueHint);
+
+				//Enable or disable interface
+				slider_Power_Voltage1().IsEnabled(true);
+				slider_Power_Voltage2().IsEnabled(true);
+				slider_Power_Voltage3().IsEnabled(true);
+			}
+			else
+			{
+				//Set hint value
+				textblock_Power_VoltageCurve_Value().Text(L"");
+
+				//Enable or disable interface
+				slider_Power_Voltage1().IsEnabled(false);
+				slider_Power_Voltage2().IsEnabled(false);
+				slider_Power_Voltage3().IsEnabled(false);
+			}
+
 			//Power TDC
 			if (tuningFanSettings.PowerTDC.Support && tuningFanSettings.PowerTDC.Get(settingType, true).has_value())
 			{

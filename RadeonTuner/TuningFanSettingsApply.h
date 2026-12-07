@@ -51,6 +51,24 @@ namespace winrt::RadeonTuner::implementation
 				saveSettings.push_back(ADLOD8SaveSetting{ .Identifier = ADLOD8SettingId::OD8_OD_VOLTAGE, .TargetValue = targetSettings.PowerVoltage.Get(settingGet).value() });
 			}
 
+			//Power Voltage Curve 1
+			if (targetSettings.PowerVoltage1.Get(settingGet).has_value())
+			{
+				saveSettings.push_back(ADLOD8SaveSetting{ .Identifier = ADLOD8SettingId::OD8_GFXCLK_VOLTAGE1, .TargetValue = targetSettings.PowerVoltage1.Get(settingGet).value() });
+			}
+
+			//Power Voltage Curve 2
+			if (targetSettings.PowerVoltage2.Get(settingGet).has_value())
+			{
+				saveSettings.push_back(ADLOD8SaveSetting{ .Identifier = ADLOD8SettingId::OD8_GFXCLK_VOLTAGE2, .TargetValue = targetSettings.PowerVoltage2.Get(settingGet).value() });
+			}
+
+			//Power Voltage Curve 3
+			if (targetSettings.PowerVoltage3.Get(settingGet).has_value())
+			{
+				saveSettings.push_back(ADLOD8SaveSetting{ .Identifier = ADLOD8SettingId::OD8_GFXCLK_VOLTAGE3, .TargetValue = targetSettings.PowerVoltage3.Get(settingGet).value() });
+			}
+
 			//Power TDC
 			if (targetSettings.PowerTDC.Get(settingGet).has_value())
 			{

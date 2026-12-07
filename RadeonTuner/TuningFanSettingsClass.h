@@ -13,6 +13,9 @@ struct TuningFanSettings
 	AdlSettingInt MemoryMax;
 	AdlSettingInt PowerLimit;
 	AdlSettingInt PowerVoltage;
+	AdlSettingInt PowerVoltage1;
+	AdlSettingInt PowerVoltage2;
+	AdlSettingInt PowerVoltage3;
 	AdlSettingInt PowerTDC;
 	AdlSettingInt FanSpeedMin;
 	AdlSettingInt FanSpeedMax;
@@ -55,6 +58,9 @@ struct TuningFanSettings
 		MemoryMax.Current = MemoryMax.Default;
 		PowerLimit.Current = PowerLimit.Default;
 		PowerVoltage.Current = PowerVoltage.Default;
+		PowerVoltage1.Current = PowerVoltage1.Default;
+		PowerVoltage2.Current = PowerVoltage2.Default;
+		PowerVoltage3.Current = PowerVoltage3.Default;
 		PowerTDC.Current = PowerTDC.Default;
 		FanZeroRpm.Current = FanZeroRpm.Default;
 		FanSpeedMin.Current = FanSpeedMin.Default;
@@ -75,5 +81,5 @@ struct TuningFanSettings
 		FanRangedCurve.Current = FanRangedCurve.Default;
 	}
 
-	NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(TuningFanSettings, DeviceId, Application, CoreMin.Current, CoreMax.Current, MemoryTiming.Current, MemoryEcc.Current, MemoryMax.Current, PowerLimit.Current, PowerVoltage.Current, PowerTDC.Current, FanSpeedMin.Current, FanSpeedMax.Current, FanZeroRpm.Current, FanSpeed0.Current, FanTemp0.Current, FanSpeed1.Current, FanTemp1.Current, FanSpeed2.Current, FanTemp2.Current, FanSpeed3.Current, FanTemp3.Current, FanSpeed4.Current, FanTemp4.Current, KeepActive.Current, FanControlMode.Current, FanRangedCurve.Current)
+	NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(TuningFanSettings, DeviceId, Application, CoreMin.Current, CoreMax.Current, MemoryTiming.Current, MemoryEcc.Current, MemoryMax.Current, PowerLimit.Current, PowerVoltage.Current, PowerVoltage1.Current, PowerVoltage2.Current, PowerVoltage3.Current, PowerTDC.Current, FanSpeedMin.Current, FanSpeedMax.Current, FanZeroRpm.Current, FanSpeed0.Current, FanTemp0.Current, FanSpeed1.Current, FanTemp1.Current, FanSpeed2.Current, FanTemp2.Current, FanSpeed3.Current, FanTemp3.Current, FanSpeed4.Current, FanTemp4.Current, KeepActive.Current, FanControlMode.Current, FanRangedCurve.Current)
 };

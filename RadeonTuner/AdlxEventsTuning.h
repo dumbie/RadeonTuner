@@ -462,6 +462,38 @@ namespace winrt::RadeonTuner::implementation
 		catch (...) {}
 	}
 
+	void MainPage::slider_Power_VoltageCurve_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e)
+	{
+		try
+		{
+			//Check if saving is disabled
+			if (disable_saving) { return; }
+
+			//Validate voltage values
+			std::function<void()> invokeVoid = [&]
+				{
+					ValidatePowerVoltageCurveSettings();
+				};
+			AppVariables::App.DispatcherInvoke(invokeVoid);
+
+			//Adjust button colors
+			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
+			button_Tuning_Apply().Background(colorIgnored);
+			button_Fan_Apply().Background(colorIgnored);
+
+			//Get setting value
+			int newValueCurve1 = (int)slider_Power_Voltage1().Value();
+			int newValueCurve2 = (int)slider_Power_Voltage2().Value();
+			int newValueCurve3 = (int)slider_Power_Voltage3().Value();
+
+			//Update current value
+			tuningFanSettingsProfile.PowerVoltage1.Current = newValueCurve1;
+			tuningFanSettingsProfile.PowerVoltage2.Current = newValueCurve2;
+			tuningFanSettingsProfile.PowerVoltage3.Current = newValueCurve3;
+		}
+		catch (...) {}
+	}
+
 	void MainPage::slider_Power_TDC_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e)
 	{
 		try
@@ -480,6 +512,41 @@ namespace winrt::RadeonTuner::implementation
 
 			//Update current value
 			tuningFanSettingsProfile.PowerTDC.Current = newValue;
+		}
+		catch (...) {}
+	}
+
+	void MainPage::ValidatePowerVoltageCurveSettings()
+	{
+		try
+		{
+			//Get setting value
+			int newValueCurve1 = (int)slider_Power_Voltage1().Value();
+			int newValueCurve2 = (int)slider_Power_Voltage2().Value();
+			int newValueCurve3 = (int)slider_Power_Voltage3().Value();
+
+			//Validate voltage curve
+			float voltageOffset = 0;
+			float voltageMax1 = newValueCurve2 - voltageOffset;
+			float voltageMin2 = newValueCurve1 + voltageOffset;
+			float voltageMax2 = newValueCurve3 - voltageOffset;
+			float voltageMin3 = newValueCurve2 + voltageOffset;
+			if (newValueCurve1 > voltageMax1)
+			{
+				slider_Power_Voltage1().Value(voltageMax1);
+			}
+			if (newValueCurve2 < voltageMin2)
+			{
+				slider_Power_Voltage2().Value(voltageMin2);
+			}
+			if (newValueCurve2 > voltageMax2)
+			{
+				slider_Power_Voltage2().Value(voltageMax2);
+			}
+			if (newValueCurve3 < voltageMin3)
+			{
+				slider_Power_Voltage3().Value(voltageMin3);
+			}
 		}
 		catch (...) {}
 	}
