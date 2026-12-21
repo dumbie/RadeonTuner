@@ -19,6 +19,7 @@ namespace winrt::RadeonTuner::implementation
 				toggleswitch_Video_Upscaling().IsOn(valueInt);
 
 				//Enable or disable interface
+				textbox_Video_Sharpening().IsEnabled(valueInt);
 				slider_Video_Sharpening().IsEnabled(valueInt);
 			}
 

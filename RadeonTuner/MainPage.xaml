@@ -473,9 +473,9 @@
                                             <Button Grid.Column="0" x:Name="button_RadeonChill_Link" Click="button_RadeonChill_Link_Click" Style="{ThemeResource ApplicationButtonImage}">
                                                 <Image x:Name="image_RadeonChill_Link" Source="{ThemeResource ThemeImageUnlink}" Width="24" Height="24" Margin="2" ToolTipService.ToolTip="Match minimum and maximum when changing Radeon Chill to limit frames per second instead of adjusting."/>
                                             </Button>
-                                            <TextBox Grid.Column="1" x:Name="textbox_RadeonChill_Min" Margin="10,0,0,0" Text="{Binding ElementName=slider_RadeonChill_Min, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="1" x:Name="textbox_RadeonChill_Min" Margin="10,0,0,0" Text="{Binding ElementName=slider_RadeonChill_Min, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="2" x:Name="slider_RadeonChill_Min" Margin="10,0,0,0" ValueChanged="slider_RadeonChill_Min_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
-                                            <TextBox Grid.Column="3" x:Name="textbox_RadeonChill_Max" Margin="10,0,0,0" Text="{Binding ElementName=slider_RadeonChill_Max, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="3" x:Name="textbox_RadeonChill_Max" Margin="10,0,0,0" Text="{Binding ElementName=slider_RadeonChill_Max, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="4" x:Name="slider_RadeonChill_Max" Margin="10,0,10,0" ValueChanged="slider_RadeonChill_Max_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -501,7 +501,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Frtc_Fps" Text="{Binding ElementName=slider_Frtc_FrameRateTarget, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Frtc_FrameRateTarget" Text="{Binding ElementName=slider_Frtc_FrameRateTarget, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Frtc_FrameRateTarget" Margin="10,0,10,0" ValueChanged="slider_Frtc_FrameRateTarget_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -531,7 +531,7 @@
                                                     <ColumnDefinition Width="Auto"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBox Grid.Column="0" x:Name="textbox_RadeonBoost_MinRes" Text="{Binding ElementName=slider_RadeonBoost_MinResolution, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                <TextBox Grid.Column="0" x:Name="textbox_RadeonBoost_MinResolution" Text="{Binding ElementName=slider_RadeonBoost_MinResolution, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                 <Slider Grid.Column="1" x:Name="slider_RadeonBoost_MinResolution" Margin="10,0,10,0" ValueChanged="slider_RadeonBoost_MinResolution_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                             </Grid>
                                         </StackPanel>
@@ -562,7 +562,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_RadeonImageSharpening1_Sharpening" Text="{Binding ElementName=slider_RadeonImageSharpening1_Sharpening, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_RadeonImageSharpening1_Sharpening" Text="{Binding ElementName=slider_RadeonImageSharpening1_Sharpening, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_RadeonImageSharpening1_Sharpening" Margin="10,0,10,0" ValueChanged="slider_RadeonImageSharpening1_Sharpening_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -597,7 +597,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_RadeonImageSharpening2_Sharpening" Text="{Binding ElementName=slider_RadeonImageSharpening2_Sharpening, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_RadeonImageSharpening2_Sharpening" Text="{Binding ElementName=slider_RadeonImageSharpening2_Sharpening, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_RadeonImageSharpening2_Sharpening" Margin="10,0,10,0" ValueChanged="slider_RadeonImageSharpening2_Sharpening_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -824,7 +824,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Core_Min" Text="{Binding ElementName=slider_Core_Min, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Core_Min" Text="{Binding ElementName=slider_Core_Min, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Core_Min" ValueChanged="slider_Core_Min_ValueChanged" Margin="10,0,10,0" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -840,7 +840,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Core_Max" Text="{Binding ElementName=slider_Core_Max, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Core_Max" Text="{Binding ElementName=slider_Core_Max, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Core_Max" ValueChanged="slider_Core_Max_ValueChanged" Margin="10,0,10,0" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -878,7 +878,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Memory_Max" Text="{Binding ElementName=slider_Memory_Max, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Memory_Max" Text="{Binding ElementName=slider_Memory_Max, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Memory_Max" Margin="10,0,10,0" ValueChanged="slider_Memory_Max_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -898,7 +898,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Power_Limit" Text="{Binding ElementName=slider_Power_Limit, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Power_Limit" Text="{Binding ElementName=slider_Power_Limit, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Power_Limit" Margin="10,0,10,0" ValueChanged="slider_Power_Limit_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -914,7 +914,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Power_Voltage" Text="{Binding ElementName=slider_Power_Voltage, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Power_Voltage" Text="{Binding ElementName=slider_Power_Voltage, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Power_Voltage" Margin="10,0,10,0" ValueChanged="slider_Power_Voltage_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -935,11 +935,11 @@
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
 
-                                            <TextBox Grid.Column="0" x:Name="textbox_Power_Voltage1" Text="{Binding ElementName=slider_Power_Voltage1, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Power_Voltage1" Text="{Binding ElementName=slider_Power_Voltage1, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Power_Voltage1" Margin="10,0,10,0" ValueChanged="slider_Power_VoltageCurve_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
-                                            <TextBox Grid.Column="2" x:Name="textbox_Power_Voltage2" Text="{Binding ElementName=slider_Power_Voltage2, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="2" x:Name="textbox_Power_Voltage2" Text="{Binding ElementName=slider_Power_Voltage2, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="3" x:Name="slider_Power_Voltage2" Margin="10,0,10,0" ValueChanged="slider_Power_VoltageCurve_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
-                                            <TextBox Grid.Column="4" x:Name="textbox_Power_Voltage3" Text="{Binding ElementName=slider_Power_Voltage3, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="4" x:Name="textbox_Power_Voltage3" Text="{Binding ElementName=slider_Power_Voltage3, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="5" x:Name="slider_Power_Voltage3" Margin="10,0,10,0" ValueChanged="slider_Power_VoltageCurve_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -955,7 +955,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Power_TDC" Text="{Binding ElementName=slider_Power_TDC, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Power_TDC" Text="{Binding ElementName=slider_Power_TDC, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Power_TDC" Margin="10,0,10,0" ValueChanged="slider_Power_TDC_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -1043,7 +1043,7 @@
                                                     <ColumnDefinition Width="Auto"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_Min" Text="{Binding ElementName=slider_Fan_Speed_Min, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_Min" Text="{Binding ElementName=slider_Fan_Speed_Min, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                 <Slider Grid.Column="1" x:Name="slider_Fan_Speed_Min" Margin="10,0,10,0" ValueChanged="slider_FanRanged_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                             </Grid>
 
@@ -1059,7 +1059,7 @@
                                                     <ColumnDefinition Width="Auto"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_Max" Text="{Binding ElementName=slider_Fan_Speed_Max, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_Max" Text="{Binding ElementName=slider_Fan_Speed_Max, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                 <Slider Grid.Column="1" x:Name="slider_Fan_Speed_Max" Margin="10,0,10,0" ValueChanged="slider_FanRanged_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                             </Grid>
                                         </StackPanel>
@@ -1131,7 +1131,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_0" Text="{Binding ElementName=slider_Fan_Speed_0, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_0" Text="{Binding ElementName=slider_Fan_Speed_0, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="%" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Speed_0" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1141,7 +1141,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_0" Text="{Binding ElementName=slider_Fan_Temp_0, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_0" Text="{Binding ElementName=slider_Fan_Temp_0, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="°C" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Temp_0" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1161,7 +1161,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_1" Text="{Binding ElementName=slider_Fan_Speed_1, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_1" Text="{Binding ElementName=slider_Fan_Speed_1, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="%" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Speed_1" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1171,7 +1171,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_1" Text="{Binding ElementName=slider_Fan_Temp_1, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_1" Text="{Binding ElementName=slider_Fan_Temp_1, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="°C" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Temp_1" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1191,7 +1191,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_2" Text="{Binding ElementName=slider_Fan_Speed_2, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_2" Text="{Binding ElementName=slider_Fan_Speed_2, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="%" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Speed_2" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1201,7 +1201,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_2" Text="{Binding ElementName=slider_Fan_Temp_2, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_2" Text="{Binding ElementName=slider_Fan_Temp_2, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="°C" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Temp_2" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1221,7 +1221,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_3" Text="{Binding ElementName=slider_Fan_Speed_3, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_3" Text="{Binding ElementName=slider_Fan_Speed_3, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="%" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Speed_3" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1231,7 +1231,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_3" Text="{Binding ElementName=slider_Fan_Temp_3, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_3" Text="{Binding ElementName=slider_Fan_Temp_3, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="°C" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Temp_3" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1251,7 +1251,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_4" Text="{Binding ElementName=slider_Fan_Speed_4, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Speed_4" Text="{Binding ElementName=slider_Fan_Speed_4, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="%" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Speed_4" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1261,7 +1261,7 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_4" Text="{Binding ElementName=slider_Fan_Temp_4, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                                    <TextBox Grid.Column="0" x:Name="textbox_Fan_Temp_4" Text="{Binding ElementName=slider_Fan_Temp_4, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                                     <TextBlock Grid.Column="1" Width="20" Text="°C" TextAlignment="Center" VerticalAlignment="Center" Margin="5,0,10,0"/>
                                                     <Slider Grid.Column="2" x:Name="slider_Fan_Temp_4" ValueChanged="slider_FanCurve_ValueChanged" Margin="0,0,5,0" Style="{ThemeResource ApplicationSlider}"/>
                                                 </Grid>
@@ -1496,7 +1496,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_GammaBase" Text="{Binding ElementName=slider_Display_GammaBase, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_GammaBase" Text="{Binding ElementName=slider_Display_GammaBase, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_GammaBase" Margin="10,0,10,0" ValueChanged="slider_Display_GammaRGB_ValueChanged"/>
                                         </Grid>
 
@@ -1512,7 +1512,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_GammaRed" Text="{Binding ElementName=slider_Display_GammaRed, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_GammaRed" Text="{Binding ElementName=slider_Display_GammaRed, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_GammaRed" Margin="10,0,10,0" ValueChanged="slider_Display_GammaRGB_ValueChanged"/>
                                         </Grid>
 
@@ -1528,7 +1528,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_GammaGreen" Text="{Binding ElementName=slider_Display_GammaGreen, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_GammaGreen" Text="{Binding ElementName=slider_Display_GammaGreen, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_GammaGreen" Margin="10,0,10,0" ValueChanged="slider_Display_GammaRGB_ValueChanged"/>
                                         </Grid>
 
@@ -1544,7 +1544,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_GammaBlue" Text="{Binding ElementName=slider_Display_GammaBlue, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_GammaBlue" Text="{Binding ElementName=slider_Display_GammaBlue, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_GammaBlue" Margin="10,0,10,0" ValueChanged="slider_Display_GammaRGB_ValueChanged"/>
                                         </Grid>
                                     </StackPanel>
@@ -1565,7 +1565,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Brightness" Text="{Binding ElementName=slider_Display_Brightness, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Brightness" Text="{Binding ElementName=slider_Display_Brightness, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_Brightness" Margin="10,0,10,0" ValueChanged="slider_Display_Brightness_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -1581,7 +1581,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Contrast" Text="{Binding ElementName=slider_Display_Contrast, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Contrast" Text="{Binding ElementName=slider_Display_Contrast, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_Contrast" Margin="10,0,10,0" ValueChanged="slider_Display_Contrast_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -1598,7 +1598,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Saturation" Text="{Binding ElementName=slider_Display_Saturation, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Saturation" Text="{Binding ElementName=slider_Display_Saturation, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_Saturation" Margin="10,0,10,0" ValueChanged="slider_Display_Saturation_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -1614,7 +1614,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Hue" Text="{Binding ElementName=slider_Display_Hue, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Hue" Text="{Binding ElementName=slider_Display_Hue, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_Hue" Margin="10,0,10,0" ValueChanged="slider_Display_Hue_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -1660,7 +1660,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_ColorTemperature" Text="{Binding ElementName=slider_Display_ColorTemperature_Kelvin, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_ColorTemperature_Kelvin" Text="{Binding ElementName=slider_Display_ColorTemperature_Kelvin, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_ColorTemperature_Kelvin" Margin="10,0,10,0" ValueChanged="slider_Display_ColorTemperature_Kelvin_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -1691,7 +1691,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Protanopia" Text="{Binding ElementName=slider_Display_Protanopia, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Protanopia" Text="{Binding ElementName=slider_Display_Protanopia, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_Protanopia" Margin="10,0,10,0" ValueChanged="slider_Display_Protanopia_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -1708,7 +1708,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Deuteranopia" Text="{Binding ElementName=slider_Display_Deuteranopia, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Deuteranopia" Text="{Binding ElementName=slider_Display_Deuteranopia, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_Deuteranopia" Margin="10,0,10,0" ValueChanged="slider_Display_Deuteranopia_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
 
@@ -1725,7 +1725,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Tritanopia" Text="{Binding ElementName=slider_Display_Tritanopia, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Display_Tritanopia" Text="{Binding ElementName=slider_Display_Tritanopia, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Display_Tritanopia" Margin="10,0,10,0" ValueChanged="slider_Display_Tritanopia_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -1834,7 +1834,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_VideoUpscale_Sharpening" Text="{Binding ElementName=slider_Video_Sharpening, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Video_Sharpening" Text="{Binding ElementName=slider_Video_Sharpening, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Video_Sharpening" Margin="10,0,10,0" ValueChanged="slider_Video_Sharpening_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -1853,7 +1853,7 @@
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Grid.Column="0" x:Name="textbox_Video_Brightness" Text="{Binding ElementName=slider_Video_Brightness, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                                            <TextBox Grid.Column="0" x:Name="textbox_Video_Brightness" Text="{Binding ElementName=slider_Video_Brightness, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                                             <Slider Grid.Column="1" x:Name="slider_Video_Brightness" Margin="10,0,10,0" ValueChanged="slider_Video_Brightness_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
@@ -2055,7 +2055,7 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBox Grid.Column="0" Text="{Binding ElementName=slider_Eyefinity_Rows, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                            <TextBox Grid.Column="0" x:Name="textbox_Eyefinity_Rows" Text="{Binding ElementName=slider_Eyefinity_Rows, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                             <Slider Grid.Column="1" x:Name="slider_Eyefinity_Rows" Margin="10,0,0,0" Minimum="1" Maximum="6" Style="{ThemeResource ApplicationSlider}"/>
                         </Grid>
 
@@ -2068,7 +2068,7 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBox Grid.Column="0" Text="{Binding ElementName=slider_Eyefinity_Columns, Path=Value}" Style="{ThemeResource ApplicationTextBoxNoHit}"/>
+                            <TextBox Grid.Column="0" x:Name="textbox_Eyefinity_Columns" Text="{Binding ElementName=slider_Eyefinity_Columns, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
                             <Slider Grid.Column="1" x:Name="slider_Eyefinity_Columns" Margin="10,0,0,0" Minimum="1" Maximum="6" Style="{ThemeResource ApplicationSlider}"/>
                         </Grid>
 

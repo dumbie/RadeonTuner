@@ -125,10 +125,12 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
+				textbox_Video_Sharpening().IsEnabled(true);
 				slider_Video_Sharpening().IsEnabled(true);
 			}
 			else
 			{
+				textbox_Video_Sharpening().IsEnabled(false);
 				slider_Video_Sharpening().IsEnabled(false);
 			}
 

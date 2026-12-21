@@ -89,6 +89,7 @@ namespace winrt::RadeonTuner::implementation
 			if (graphicsSettings.BoostMode.Get(settingType).has_value())
 			{
 				combobox_RadeonBoost().SelectedIndex(graphicsSettings.BoostMode.Get(settingType).value());
+				textbox_RadeonBoost_MinResolution().IsEnabled(graphicsSettings.BoostMode.Get(settingType).value());
 				slider_RadeonBoost_MinResolution().IsEnabled(graphicsSettings.BoostMode.Get(settingType).value());
 			}
 
@@ -102,6 +103,7 @@ namespace winrt::RadeonTuner::implementation
 			if (graphicsSettings.FrtcEnabled.Get(settingType).has_value())
 			{
 				toggleswitch_Frtc().IsOn(graphicsSettings.FrtcEnabled.Get(settingType).value());
+				textbox_Frtc_FrameRateTarget().IsEnabled(graphicsSettings.FrtcEnabled.Get(settingType).value());
 				slider_Frtc_FrameRateTarget().IsEnabled(graphicsSettings.FrtcEnabled.Get(settingType).value());
 			}
 
@@ -115,16 +117,19 @@ namespace winrt::RadeonTuner::implementation
 			if (graphicsSettings.ChillEnabled.Get(settingType).has_value())
 			{
 				toggleswitch_RadeonChill().IsOn(graphicsSettings.ChillEnabled.Get(settingType).value());
+				textbox_RadeonChill_Max().IsEnabled(graphicsSettings.ChillEnabled.Get(settingType).value());
 				slider_RadeonChill_Max().IsEnabled(graphicsSettings.ChillEnabled.Get(settingType).value());
 				button_RadeonChill_Link().IsEnabled(graphicsSettings.ChillEnabled.Get(settingType).value());
 
 				//Check Radeon Chill Link
 				if (radeon_Chill_Linked)
 				{
+					textbox_RadeonChill_Min().IsEnabled(false);
 					slider_RadeonChill_Min().IsEnabled(false);
 				}
 				else
 				{
+					textbox_RadeonChill_Min().IsEnabled(graphicsSettings.ChillEnabled.Get(settingType).value());
 					slider_RadeonChill_Min().IsEnabled(graphicsSettings.ChillEnabled.Get(settingType).value());
 				}
 			}
@@ -147,6 +152,7 @@ namespace winrt::RadeonTuner::implementation
 				if (graphicsSettings.RisVersion.Version <= 1)
 				{
 					toggleswitch_RadeonImageSharpening1().IsOn(graphicsSettings.RisEnabled.Get(settingType).value());
+					textbox_RadeonImageSharpening1_Sharpening().IsEnabled(graphicsSettings.RisEnabled.Get(settingType).value());
 					slider_RadeonImageSharpening1_Sharpening().IsEnabled(graphicsSettings.RisEnabled.Get(settingType).value());
 				}
 				else
@@ -155,11 +161,13 @@ namespace winrt::RadeonTuner::implementation
 					if (graphicsSettings.RisEnabled.Get(settingType).value())
 					{
 						toggleswitch_RadeonImageSharpening2_Desktop().IsEnabled(graphicsSettings.Global());
+						textbox_RadeonImageSharpening2_Sharpening().IsEnabled(true);
 						slider_RadeonImageSharpening2_Sharpening().IsEnabled(true);
 					}
 					else
 					{
 						toggleswitch_RadeonImageSharpening2_Desktop().IsEnabled(false);
+						textbox_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 						slider_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 					}
 				}

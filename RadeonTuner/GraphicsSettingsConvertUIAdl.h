@@ -318,6 +318,7 @@ namespace winrt::RadeonTuner::implementation
 
 				//Enable or disable interface
 				combobox_RadeonBoost().IsEnabled(true);
+				textbox_RadeonBoost_MinResolution().IsEnabled(valueInt);
 				slider_RadeonBoost_MinResolution().IsEnabled(valueInt);
 			}
 			else
@@ -357,6 +358,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_RadeonBoost_MinResolution_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_RadeonBoost_MinResolution().IsEnabled(false);
 				slider_RadeonBoost_MinResolution().IsEnabled(false);
 			}
 
@@ -375,6 +377,7 @@ namespace winrt::RadeonTuner::implementation
 
 				//Enable or disable interface
 				toggleswitch_Frtc().IsEnabled(true);
+				textbox_Frtc_FrameRateTarget().IsEnabled(valueInt);
 				slider_Frtc_FrameRateTarget().IsEnabled(valueInt);
 			}
 			else
@@ -414,6 +417,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Frtc_FrameRateTarget_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Frtc_FrameRateTarget().IsEnabled(false);
 				slider_Frtc_FrameRateTarget().IsEnabled(false);
 			}
 
@@ -430,17 +434,23 @@ namespace winrt::RadeonTuner::implementation
 				std::wstring valueHint = valueInt ? L"Enabled" : L"Disabled";
 				textblock_RadeonChill_Value().Text(valueHint);
 
+				//Enable or disable interface
+				toggleswitch_RadeonChill().IsEnabled(true);
+				textbox_RadeonChill_Max().IsEnabled(valueInt);
+				slider_RadeonChill_Max().IsEnabled(valueInt);
+				button_RadeonChill_Link().IsEnabled(valueInt);
+
 				//Check Radeon Chill Link
 				if (radeon_Chill_Linked)
 				{
+					textbox_RadeonChill_Min().IsEnabled(false);
 					slider_RadeonChill_Min().IsEnabled(false);
 				}
-
-				//Enable or disable interface
-				toggleswitch_RadeonChill().IsEnabled(true);
-				slider_RadeonChill_Min().IsEnabled(valueInt);
-				slider_RadeonChill_Max().IsEnabled(valueInt);
-				button_RadeonChill_Link().IsEnabled(valueInt);
+				else
+				{
+					textbox_RadeonChill_Min().IsEnabled(valueInt);
+					slider_RadeonChill_Min().IsEnabled(valueInt);
+				}
 			}
 			else
 			{
@@ -479,6 +489,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_RadeonChill_Min_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_RadeonChill_Min().IsEnabled(false);
 				slider_RadeonChill_Min().IsEnabled(false);
 			}
 
@@ -510,6 +521,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_RadeonChill_Max_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_RadeonChill_Max().IsEnabled(false);
 				slider_RadeonChill_Max().IsEnabled(false);
 			}
 
@@ -531,10 +543,12 @@ namespace winrt::RadeonTuner::implementation
 
 					//Enable or disable interface
 					toggleswitch_RadeonImageSharpening1().IsEnabled(true);
+					textbox_RadeonImageSharpening1_Sharpening().IsEnabled(valueInt);
 					slider_RadeonImageSharpening1_Sharpening().IsEnabled(valueInt);
 
 					toggleswitch_RadeonImageSharpening2().IsEnabled(false);
 					toggleswitch_RadeonImageSharpening2_Desktop().IsEnabled(false);
+					textbox_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 					slider_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 				}
 				else
@@ -551,15 +565,18 @@ namespace winrt::RadeonTuner::implementation
 					if (valueInt)
 					{
 						toggleswitch_RadeonImageSharpening2_Desktop().IsEnabled(graphicsSettings.Global());
+						textbox_RadeonImageSharpening2_Sharpening().IsEnabled(true);
 						slider_RadeonImageSharpening2_Sharpening().IsEnabled(true);
 					}
 					else
 					{
 						toggleswitch_RadeonImageSharpening2_Desktop().IsEnabled(false);
+						textbox_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 						slider_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 					}
 
 					toggleswitch_RadeonImageSharpening1().IsEnabled(false);
+					textbox_RadeonImageSharpening1_Sharpening().IsEnabled(false);
 					slider_RadeonImageSharpening1_Sharpening().IsEnabled(false);
 				}
 			}
@@ -646,6 +663,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_RadeonImageSharpening2_Sharpening_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 				slider_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 			}
 

@@ -684,21 +684,27 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
+				textbox_RadeonChill_Max().IsEnabled(true);
+				slider_RadeonChill_Max().IsEnabled(true);
+				button_RadeonChill_Link().IsEnabled(true);
+
 				//Check Radeon Chill Link
 				if (radeon_Chill_Linked)
 				{
+					textbox_RadeonChill_Min().IsEnabled(false);
 					slider_RadeonChill_Min().IsEnabled(false);
 				}
 				else
 				{
+					textbox_RadeonChill_Min().IsEnabled(true);
 					slider_RadeonChill_Min().IsEnabled(true);
 				}
-				slider_RadeonChill_Max().IsEnabled(true);
-				button_RadeonChill_Link().IsEnabled(true);
 			}
 			else
 			{
+				textbox_RadeonChill_Min().IsEnabled(false);
 				slider_RadeonChill_Min().IsEnabled(false);
+				textbox_RadeonChill_Max().IsEnabled(false);
 				slider_RadeonChill_Max().IsEnabled(false);
 				button_RadeonChill_Link().IsEnabled(false);
 			}
@@ -780,6 +786,7 @@ namespace winrt::RadeonTuner::implementation
 				AVDebugWriteLine("Link Radeon Chill.");
 				auto bitmapImage = winrt::BitmapImage(winrt::Uri(ThemeGetImagePath(L"Link", true)));
 				image_RadeonChill_Link().Source(bitmapImage);
+				textbox_RadeonChill_Min().IsEnabled(false);
 				slider_RadeonChill_Min().IsEnabled(false);
 				radeon_Chill_Linked = true;
 			}
@@ -788,6 +795,7 @@ namespace winrt::RadeonTuner::implementation
 				AVDebugWriteLine("Unlink Radeon Chill.");
 				auto bitmapImage = winrt::BitmapImage(winrt::Uri(ThemeGetImagePath(L"Unlink", true)));
 				image_RadeonChill_Link().Source(bitmapImage);
+				textbox_RadeonChill_Min().IsEnabled(true);
 				slider_RadeonChill_Min().IsEnabled(true);
 				radeon_Chill_Linked = false;
 			}
@@ -813,10 +821,12 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
+				textbox_RadeonBoost_MinResolution().IsEnabled(true);
 				slider_RadeonBoost_MinResolution().IsEnabled(true);
 			}
 			else
 			{
+				textbox_RadeonBoost_MinResolution().IsEnabled(false);
 				slider_RadeonBoost_MinResolution().IsEnabled(false);
 			}
 
@@ -864,10 +874,12 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
+				textbox_RadeonImageSharpening1_Sharpening().IsEnabled(true);
 				slider_RadeonImageSharpening1_Sharpening().IsEnabled(true);
 			}
 			else
 			{
+				textbox_RadeonImageSharpening1_Sharpening().IsEnabled(false);
 				slider_RadeonImageSharpening1_Sharpening().IsEnabled(false);
 			}
 
@@ -920,11 +932,13 @@ namespace winrt::RadeonTuner::implementation
 				{
 					toggleswitch_RadeonImageSharpening2_Desktop().IsEnabled(true);
 				}
+				textbox_RadeonImageSharpening2_Sharpening().IsEnabled(true);
 				slider_RadeonImageSharpening2_Sharpening().IsEnabled(true);
 			}
 			else
 			{
 				toggleswitch_RadeonImageSharpening2_Desktop().IsEnabled(false);
+				textbox_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 				slider_RadeonImageSharpening2_Sharpening().IsEnabled(false);
 			}
 
@@ -1242,10 +1256,12 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
+				textbox_Frtc_FrameRateTarget().IsEnabled(true);
 				slider_Frtc_FrameRateTarget().IsEnabled(true);
 			}
 			else
 			{
+				textbox_Frtc_FrameRateTarget().IsEnabled(false);
 				slider_Frtc_FrameRateTarget().IsEnabled(false);
 			}
 

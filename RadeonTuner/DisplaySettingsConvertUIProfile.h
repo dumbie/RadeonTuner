@@ -67,6 +67,7 @@ namespace winrt::RadeonTuner::implementation
 			if (displaySettings.ColorTemperatureControl.Get(settingType).has_value())
 			{
 				toggleswitch_Display_ColorTemperature_Control().IsOn(displaySettings.ColorTemperatureControl.Get(settingType).value());
+				textbox_Display_ColorTemperature_Kelvin().IsEnabled(displaySettings.ColorTemperatureControl.Get(settingType).value());
 				slider_Display_ColorTemperature_Kelvin().IsEnabled(displaySettings.ColorTemperatureControl.Get(settingType).value());
 			}
 
@@ -103,12 +104,23 @@ namespace winrt::RadeonTuner::implementation
 			//Color Gamma Control
 			if (displaySettings.GammaControl.Get(settingType).has_value())
 			{
+				//Get setting
 				bool settingValue = displaySettings.GammaControl.Get(settingType).value();
+
+				//Set setting value
 				toggleswitch_Display_GammaControl().IsOn(settingValue);
+
+				//Enable or disable interface
+				textbox_Display_GammaBase().IsEnabled(settingValue);
 				slider_Display_GammaBase().IsEnabled(settingValue);
+				textbox_Display_GammaRed().IsEnabled(settingValue);
 				slider_Display_GammaRed().IsEnabled(settingValue);
+				textbox_Display_GammaGreen().IsEnabled(settingValue);
 				slider_Display_GammaGreen().IsEnabled(settingValue);
+				textbox_Display_GammaBlue().IsEnabled(settingValue);
 				slider_Display_GammaBlue().IsEnabled(settingValue);
+
+				//Set hint value
 				textblock_Display_GammaControl_Value().Text(settingValue ? L"Enabled" : L"Disabled");
 			}
 
@@ -207,10 +219,19 @@ namespace winrt::RadeonTuner::implementation
 			//Color Deficiency Correction Control
 			if (displaySettings.CVDCControl.Get(settingType).has_value())
 			{
-				toggleswitch_Display_CVDC_Control().IsOn(displaySettings.CVDCControl.Get(settingType).value());
-				slider_Display_Protanopia().IsEnabled(displaySettings.CVDCControl.Get(settingType).value());
-				slider_Display_Deuteranopia().IsEnabled(displaySettings.CVDCControl.Get(settingType).value());
-				slider_Display_Tritanopia().IsEnabled(displaySettings.CVDCControl.Get(settingType).value());
+				//Get setting
+				bool settingValue = displaySettings.CVDCControl.Get(settingType).value();
+
+				//Set setting value
+				toggleswitch_Display_CVDC_Control().IsOn(settingValue);
+
+				//Enable or disable interface
+				textbox_Display_Protanopia().IsEnabled(settingValue);
+				slider_Display_Protanopia().IsEnabled(settingValue);
+				textbox_Display_Deuteranopia().IsEnabled(settingValue);
+				slider_Display_Deuteranopia().IsEnabled(settingValue);
+				textbox_Display_Tritanopia().IsEnabled(settingValue);
+				slider_Display_Tritanopia().IsEnabled(settingValue);
 			}
 
 			//Color Deficiency Correction Protanopia

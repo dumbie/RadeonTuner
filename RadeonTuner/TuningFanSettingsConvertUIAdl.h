@@ -32,6 +32,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Core_Min_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Core_Min().IsEnabled(true);
 				slider_Core_Min().IsEnabled(true);
 			}
 			else
@@ -40,6 +41,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Core_Min_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Core_Min().IsEnabled(false);
 				slider_Core_Min().IsEnabled(false);
 			}
 
@@ -76,6 +78,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Core_Max_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Core_Max().IsEnabled(true);
 				slider_Core_Max().IsEnabled(true);
 			}
 			else
@@ -84,6 +87,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Core_Max_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Core_Max().IsEnabled(false);
 				slider_Core_Max().IsEnabled(false);
 			}
 
@@ -160,6 +164,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Memory_Max_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Memory_Max().IsEnabled(true);
 				slider_Memory_Max().IsEnabled(true);
 			}
 			else
@@ -168,6 +173,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Memory_Max_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Memory_Max().IsEnabled(false);
 				slider_Memory_Max().IsEnabled(false);
 			}
 
@@ -194,6 +200,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Power_Limit_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Power_Limit().IsEnabled(true);
 				slider_Power_Limit().IsEnabled(true);
 			}
 			else
@@ -202,6 +209,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Power_Limit_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Power_Limit().IsEnabled(false);
 				slider_Power_Limit().IsEnabled(false);
 			}
 
@@ -238,6 +246,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Power_Voltage_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Power_Voltage().IsEnabled(true);
 				slider_Power_Voltage().IsEnabled(true);
 			}
 			else
@@ -246,6 +255,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Power_Voltage_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Power_Voltage().IsEnabled(false);
 				slider_Power_Voltage().IsEnabled(false);
 			}
 
@@ -290,6 +300,9 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Power_VoltageCurve_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Power_Voltage1().IsEnabled(true);
+				textbox_Power_Voltage2().IsEnabled(true);
+				textbox_Power_Voltage3().IsEnabled(true);
 				slider_Power_Voltage1().IsEnabled(true);
 				slider_Power_Voltage2().IsEnabled(true);
 				slider_Power_Voltage3().IsEnabled(true);
@@ -300,6 +313,9 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Power_VoltageCurve_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Power_Voltage1().IsEnabled(false);
+				textbox_Power_Voltage2().IsEnabled(false);
+				textbox_Power_Voltage3().IsEnabled(false);
 				slider_Power_Voltage1().IsEnabled(false);
 				slider_Power_Voltage2().IsEnabled(false);
 				slider_Power_Voltage3().IsEnabled(false);
@@ -328,6 +344,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Power_TDC_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Power_TDC().IsEnabled(true);
 				slider_Power_TDC().IsEnabled(true);
 			}
 			else
@@ -336,6 +353,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Power_TDC_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Power_TDC().IsEnabled(false);
 				slider_Power_TDC().IsEnabled(false);
 			}
 
@@ -385,11 +403,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_0_Speed_Value().Text(number_to_wstring(valueInt) + L"%");
 
 				//Enable or disable interface
+				textbox_Fan_Speed_0().IsEnabled(true);
 				slider_Fan_Speed_0().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Speed_0().IsEnabled(false);
 				slider_Fan_Speed_0().IsEnabled(false);
 			}
 
@@ -415,11 +435,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_0_Temp_Value().Text(number_to_wstring(valueInt) + L"°C");
 
 				//Enable or disable interface
+				textbox_Fan_Temp_0().IsEnabled(true);
 				slider_Fan_Temp_0().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Temp_0().IsEnabled(false);
 				slider_Fan_Temp_0().IsEnabled(false);
 			}
 
@@ -445,11 +467,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_1_Speed_Value().Text(number_to_wstring(valueInt) + L"%");
 
 				//Enable or disable interface
+				textbox_Fan_Speed_1().IsEnabled(true);
 				slider_Fan_Speed_1().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Speed_1().IsEnabled(false);
 				slider_Fan_Speed_1().IsEnabled(false);
 			}
 
@@ -475,11 +499,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_1_Temp_Value().Text(number_to_wstring(valueInt) + L"°C");
 
 				//Enable or disable interface
+				textbox_Fan_Temp_1().IsEnabled(true);
 				slider_Fan_Temp_1().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Temp_1().IsEnabled(false);
 				slider_Fan_Temp_1().IsEnabled(false);
 			}
 
@@ -505,11 +531,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_2_Speed_Value().Text(number_to_wstring(valueInt) + L"%");
 
 				//Enable or disable interface
+				textbox_Fan_Speed_2().IsEnabled(true);
 				slider_Fan_Speed_2().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Speed_2().IsEnabled(false);
 				slider_Fan_Speed_2().IsEnabled(false);
 			}
 
@@ -535,11 +563,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_2_Temp_Value().Text(number_to_wstring(valueInt) + L"°C");
 
 				//Enable or disable interface
+				textbox_Fan_Temp_2().IsEnabled(true);
 				slider_Fan_Temp_2().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Temp_2().IsEnabled(false);
 				slider_Fan_Temp_2().IsEnabled(false);
 			}
 
@@ -565,11 +595,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_3_Speed_Value().Text(number_to_wstring(valueInt) + L"%");
 
 				//Enable or disable interface
+				textbox_Fan_Speed_3().IsEnabled(true);
 				slider_Fan_Speed_3().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Speed_3().IsEnabled(false);
 				slider_Fan_Speed_3().IsEnabled(false);
 			}
 
@@ -595,11 +627,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_3_Temp_Value().Text(number_to_wstring(valueInt) + L"°C");
 
 				//Enable or disable interface
+				textbox_Fan_Temp_3().IsEnabled(true);
 				slider_Fan_Temp_3().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Temp_3().IsEnabled(false);
 				slider_Fan_Temp_3().IsEnabled(false);
 			}
 
@@ -625,11 +659,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_4_Speed_Value().Text(number_to_wstring(valueInt) + L"%");
 
 				//Enable or disable interface
+				textbox_Fan_Speed_4().IsEnabled(true);
 				slider_Fan_Speed_4().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Speed_4().IsEnabled(false);
 				slider_Fan_Speed_4().IsEnabled(false);
 			}
 
@@ -655,11 +691,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Curve_4_Temp_Value().Text(number_to_wstring(valueInt) + L"°C");
 
 				//Enable or disable interface
+				textbox_Fan_Temp_4().IsEnabled(true);
 				slider_Fan_Temp_4().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Temp_4().IsEnabled(false);
 				slider_Fan_Temp_4().IsEnabled(false);
 			}
 
@@ -685,11 +723,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Speed_Min_Value().Text(number_to_wstring(valueInt) + L"%");
 
 				//Enable or disable interface
+				textbox_Fan_Speed_Min().IsEnabled(true);
 				slider_Fan_Speed_Min().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Speed_Min().IsEnabled(false);
 				slider_Fan_Speed_Min().IsEnabled(false);
 			}
 
@@ -715,11 +755,13 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Fan_Speed_Max_Value().Text(number_to_wstring(valueInt) + L"%");
 
 				//Enable or disable interface
+				textbox_Fan_Speed_Max().IsEnabled(true);
 				slider_Fan_Speed_Max().IsEnabled(true);
 			}
 			else
 			{
 				//Enable or disable interface
+				textbox_Fan_Speed_Max().IsEnabled(false);
 				slider_Fan_Speed_Max().IsEnabled(false);
 			}
 

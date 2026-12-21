@@ -24,6 +24,7 @@ namespace winrt::RadeonTuner::implementation
 
 				//Enable or disable interface
 				toggleswitch_Video_Upscaling().IsEnabled(true);
+				textbox_Video_Sharpening().IsEnabled(valueInt);
 				slider_Video_Sharpening().IsEnabled(valueInt);
 			}
 			else
@@ -63,6 +64,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Video_Sharpening_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Video_Sharpening().IsEnabled(false);
 				slider_Video_Sharpening().IsEnabled(false);
 			}
 
@@ -89,6 +91,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Video_Brightness_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Video_Brightness().IsEnabled(true);
 				slider_Video_Brightness().IsEnabled(true);
 			}
 			else
@@ -97,6 +100,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Video_Brightness_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Video_Brightness().IsEnabled(false);
 				slider_Video_Brightness().IsEnabled(false);
 			}
 

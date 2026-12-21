@@ -408,10 +408,12 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
+				textbox_Display_ColorTemperature_Kelvin().IsEnabled(true);
 				slider_Display_ColorTemperature_Kelvin().IsEnabled(true);
 			}
 			else
 			{
+				textbox_Display_ColorTemperature_Kelvin().IsEnabled(false);
 				slider_Display_ColorTemperature_Kelvin().IsEnabled(false);
 			}
 
@@ -539,16 +541,24 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
+				textbox_Display_GammaBase().IsEnabled(true);
 				slider_Display_GammaBase().IsEnabled(true);
+				textbox_Display_GammaRed().IsEnabled(true);
 				slider_Display_GammaRed().IsEnabled(true);
+				textbox_Display_GammaGreen().IsEnabled(true);
 				slider_Display_GammaGreen().IsEnabled(true);
+				textbox_Display_GammaBlue().IsEnabled(true);
 				slider_Display_GammaBlue().IsEnabled(true);
 			}
 			else
 			{
+				textbox_Display_GammaBase().IsEnabled(false);
 				slider_Display_GammaBase().IsEnabled(false);
+				textbox_Display_GammaRed().IsEnabled(false);
 				slider_Display_GammaRed().IsEnabled(false);
+				textbox_Display_GammaGreen().IsEnabled(false);
 				slider_Display_GammaGreen().IsEnabled(false);
+				textbox_Display_GammaBlue().IsEnabled(false);
 				slider_Display_GammaBlue().IsEnabled(false);
 			}
 
@@ -605,14 +615,20 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
+				textbox_Display_Protanopia().IsEnabled(true);
 				slider_Display_Protanopia().IsEnabled(true);
+				textbox_Display_Deuteranopia().IsEnabled(true);
 				slider_Display_Deuteranopia().IsEnabled(true);
+				textbox_Display_Tritanopia().IsEnabled(true);
 				slider_Display_Tritanopia().IsEnabled(true);
 			}
 			else
 			{
+				textbox_Display_Protanopia().IsEnabled(false);
 				slider_Display_Protanopia().IsEnabled(false);
+				textbox_Display_Deuteranopia().IsEnabled(false);
 				slider_Display_Deuteranopia().IsEnabled(false);
+				textbox_Display_Tritanopia().IsEnabled(false);
 				slider_Display_Tritanopia().IsEnabled(false);
 			}
 

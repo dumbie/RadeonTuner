@@ -249,6 +249,7 @@ namespace winrt::RadeonTuner::implementation
 
 				//Enable or disable interface
 				toggleswitch_Display_ColorTemperature_Control().IsEnabled(true);
+				textbox_Display_ColorTemperature_Kelvin().IsEnabled(valueInt);
 				slider_Display_ColorTemperature_Kelvin().IsEnabled(valueInt);
 			}
 			else
@@ -258,6 +259,7 @@ namespace winrt::RadeonTuner::implementation
 
 				//Enable or disable interface
 				toggleswitch_Display_ColorTemperature_Control().IsEnabled(false);
+				textbox_Display_ColorTemperature_Kelvin().IsEnabled(false);
 				slider_Display_ColorTemperature_Kelvin().IsEnabled(false);
 			}
 
@@ -289,6 +291,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_ColorTemperature_Kelvin_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Display_ColorTemperature_Kelvin().IsEnabled(false);
 				slider_Display_ColorTemperature_Kelvin().IsEnabled(false);
 			}
 
@@ -315,6 +318,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Brightness_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Display_Brightness().IsEnabled(true);
 				slider_Display_Brightness().IsEnabled(true);
 			}
 			else
@@ -323,6 +327,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Brightness_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Display_Brightness().IsEnabled(false);
 				slider_Display_Brightness().IsEnabled(false);
 			}
 
@@ -349,6 +354,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Contrast_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Display_Contrast().IsEnabled(true);
 				slider_Display_Contrast().IsEnabled(true);
 			}
 			else
@@ -357,6 +363,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Contrast_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Display_Contrast().IsEnabled(false);
 				slider_Display_Contrast().IsEnabled(false);
 			}
 
@@ -383,6 +390,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Saturation_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Display_Saturation().IsEnabled(true);
 				slider_Display_Saturation().IsEnabled(true);
 			}
 			else
@@ -391,6 +399,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Saturation_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Display_Saturation().IsEnabled(false);
 				slider_Display_Saturation().IsEnabled(false);
 			}
 
@@ -417,6 +426,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Hue_Value().Text(valueHint);
 
 				//Enable or disable interface
+				textbox_Display_Hue().IsEnabled(true);
 				slider_Display_Hue().IsEnabled(true);
 			}
 			else
@@ -425,6 +435,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Hue_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Display_Hue().IsEnabled(false);
 				slider_Display_Hue().IsEnabled(false);
 			}
 
@@ -443,8 +454,11 @@ namespace winrt::RadeonTuner::implementation
 
 				//Enable or disable interface
 				toggleswitch_Display_CVDC_Control().IsEnabled(true);
+				textbox_Display_Protanopia().IsEnabled(valueInt);
 				slider_Display_Protanopia().IsEnabled(valueInt);
+				textbox_Display_Deuteranopia().IsEnabled(valueInt);
 				slider_Display_Deuteranopia().IsEnabled(valueInt);
+				textbox_Display_Tritanopia().IsEnabled(valueInt);
 				slider_Display_Tritanopia().IsEnabled(valueInt);
 			}
 			else
@@ -454,8 +468,11 @@ namespace winrt::RadeonTuner::implementation
 
 				//Enable or disable interface
 				toggleswitch_Display_CVDC_Control().IsEnabled(false);
+				textbox_Display_Protanopia().IsEnabled(false);
 				slider_Display_Protanopia().IsEnabled(false);
+				textbox_Display_Deuteranopia().IsEnabled(false);
 				slider_Display_Deuteranopia().IsEnabled(false);
+				textbox_Display_Tritanopia().IsEnabled(false);
 				slider_Display_Tritanopia().IsEnabled(false);
 			}
 
@@ -487,6 +504,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Protanopia_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Display_Protanopia().IsEnabled(false);
 				slider_Display_Protanopia().IsEnabled(false);
 			}
 
@@ -518,6 +536,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Deuteranopia_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Display_Tritanopia().IsEnabled(false);
 				slider_Display_Deuteranopia().IsEnabled(false);
 			}
 
@@ -549,6 +568,7 @@ namespace winrt::RadeonTuner::implementation
 				textblock_Display_Tritanopia_Value().Text(L"");
 
 				//Enable or disable interface
+				textbox_Display_Tritanopia().IsEnabled(false);
 				slider_Display_Tritanopia().IsEnabled(false);
 			}
 
