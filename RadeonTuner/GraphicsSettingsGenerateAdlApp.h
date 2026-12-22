@@ -353,7 +353,7 @@ namespace winrt::RadeonTuner::implementation
 			}
 			catch (...) {}
 
-			//Radeon Boost
+			//Radeon Boost - Algorithm
 			try
 			{
 				//Set support
@@ -417,38 +417,50 @@ namespace winrt::RadeonTuner::implementation
 			}
 			catch (...) {}
 
-			//Radeon Boost Minimum Resolution
+			//Radeon Boost - Performance
 			try
 			{
 				//Set support
-				graphicsSettings.BoostMinResolution.Support = graphicsSettingsSupport.BoostMinResolution.Support;
+				graphicsSettings.BoostPerformance.Support = graphicsSettingsSupport.BoostPerformance.Support;
 
 				//Set default
-				graphicsSettings.BoostMinResolution.Default = 84;
-
-				//Set interface
-				graphicsSettings.BoostMinResolution.Minimum = 50;
-				graphicsSettings.BoostMinResolution.Maximum = 84;
-				graphicsSettings.BoostMinResolution.Step = 17;
+				graphicsSettings.BoostPerformance.Default = 0;
 
 				std::optional<AdlAppProperty> adlProperty = AdlAppPropertyGet(adlApplication, L"Bst_MaxScale");
 				if (adlProperty.has_value())
 				{
 					//Set current
+					int boostPerformanceValue = 84;
 					for (AdlAppPropertyValue& value : adlProperty.value().Values)
 					{
 						if (value.GpuId == adl_Gpu_UniqueIdentifierHex)
 						{
-							int convertedValue = wstring_to_int(value.Value);
-							graphicsSettings.BoostMinResolution.Current = convertedValue;
+							boostPerformanceValue = wstring_to_int(value.Value);
 							break;
 						}
+					}
+
+					//Enumeration index correction
+					if (boostPerformanceValue == 84)
+					{
+						//Quality
+						graphicsSettings.BoostPerformance.Current = 0;
+					}
+					else if (boostPerformanceValue == 68)
+					{
+						//Balanced
+						graphicsSettings.BoostPerformance.Current = 1;
+					}
+					else if (boostPerformanceValue == 50)
+					{
+						//Performance
+						graphicsSettings.BoostPerformance.Current = 2;
 					}
 				}
 				else
 				{
 					//Set current
-					graphicsSettings.BoostMinResolution.Current = graphicsSettings.BoostMinResolution.Default;
+					graphicsSettings.BoostPerformance.Current = graphicsSettings.BoostPerformance.Default;
 				}
 			}
 			catch (...) {}

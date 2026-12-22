@@ -241,12 +241,12 @@ namespace winrt::RadeonTuner::implementation
 			}
 			catch (...) {}
 
-			//Radeon Boost
+			//Radeon Boost - Algorithm
 			try
 			{
 				//Set support
 				graphicsSettings.BoostMode.Support = graphicsSettingsSupport.BoostMode.Support;
-				graphicsSettings.BoostMinResolution.Support = graphicsSettingsSupport.BoostMinResolution.Support;
+				graphicsSettings.BoostPerformance.Support = graphicsSettingsSupport.BoostPerformance.Support;
 
 				ADL_BOOST_SETTINGSX4 adlSettings;
 				adl_Res0 = _ADL2_BOOST_SettingsX4_Get(adl_Context, gpuAdapterIndex, &adlSettings);
@@ -274,17 +274,26 @@ namespace winrt::RadeonTuner::implementation
 						graphicsSettings.BoostMode.Current = 3;
 					}
 
-					//Set current
-					graphicsSettings.BoostMinResolution.Current = adlSettings.GlobalMinRes;
-
-					//Set interface
-					graphicsSettings.BoostMinResolution.Minimum = adlSettings.GlobalMinRes_MinLimit;
-					graphicsSettings.BoostMinResolution.Maximum = adlSettings.GlobalMinRes_MaxLimit;
-					graphicsSettings.BoostMinResolution.Step = adlSettings.GlobalMinRes_Step;
+					//Enumeration index correction
+					if (adlSettings.GlobalMinRes == 84)
+					{
+						//Quality
+						graphicsSettings.BoostPerformance.Current = 0;
+					}
+					else if (adlSettings.GlobalMinRes == 68)
+					{
+						//Balanced
+						graphicsSettings.BoostPerformance.Current = 1;
+					}
+					else if (adlSettings.GlobalMinRes == 50)
+					{
+						//Performance
+						graphicsSettings.BoostPerformance.Current = 2;
+					}
 
 					//Set default
 					graphicsSettings.BoostMode.Default = 0;
-					graphicsSettings.BoostMinResolution.Default = 84;
+					graphicsSettings.BoostPerformance.Default = 0;
 				}
 			}
 			catch (...) {}

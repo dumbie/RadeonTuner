@@ -303,63 +303,52 @@ namespace winrt::RadeonTuner::implementation
 				combobox_FrameGenAlgorithm().IsEnabled(false);
 			}
 
-			//Radeon Boost
+			//Radeon Boost - Algorithm
 			if (graphicsSettings.BoostMode.Support && graphicsSettings.BoostMode.Get(settingType, true).has_value())
 			{
 				//Get setting
 				int valueInt = graphicsSettings.BoostMode.Get(settingType, true).value();
 
 				//Set setting value
-				combobox_RadeonBoost().SelectedIndex(valueInt);
+				combobox_RadeonBoost_Algorithm().SelectedIndex(valueInt);
 
 				//Set hint value
-				std::wstring valueHint = ADL_BOOST2_ALGORITHM[valueInt];
-				textblock_RadeonBoost_Value().Text(valueHint);
+				std::wstring valueHint = ADL_BOOST2_ALGORITHM_STRING[valueInt];
+				textblock_RadeonBoost_Algorithm_Value().Text(valueHint);
 
 				//Enable or disable interface
-				combobox_RadeonBoost().IsEnabled(true);
-				textbox_RadeonBoost_MinResolution().IsEnabled(valueInt);
-				slider_RadeonBoost_MinResolution().IsEnabled(valueInt);
+				combobox_RadeonBoost_Algorithm().IsEnabled(true);
+				combobox_RadeonBoost_Performance().IsEnabled(valueInt);
 			}
 			else
 			{
 				//Set hint value
-				textblock_RadeonBoost_Value().Text(L"");
+				textblock_RadeonBoost_Algorithm_Value().Text(L"");
 
 				//Enable or disable interface
-				combobox_RadeonBoost().IsEnabled(false);
+				combobox_RadeonBoost_Algorithm().IsEnabled(false);
 			}
 
-			//Radeon Boost - Minimum Resolution
-			if (graphicsSettings.BoostMinResolution.Support && graphicsSettings.BoostMinResolution.Get(settingType, true).has_value())
+			//Radeon Boost - Performance
+			if (graphicsSettings.BoostPerformance.Support && graphicsSettings.BoostPerformance.Get(settingType, true).has_value())
 			{
-				//Set interface
-				if (graphicsSettings.BoostMinResolution.Minimum.has_value())
-				{
-					slider_RadeonBoost_MinResolution().Minimum(graphicsSettings.BoostMinResolution.Minimum.value());
-					slider_RadeonBoost_MinResolution().Maximum(graphicsSettings.BoostMinResolution.Maximum.value());
-					slider_RadeonBoost_MinResolution().StepFrequency(graphicsSettings.BoostMinResolution.Step.value());
-					slider_RadeonBoost_MinResolution().SmallChange(graphicsSettings.BoostMinResolution.Step.value());
-				}
-
 				//Get setting
-				int valueInt = graphicsSettings.BoostMinResolution.Get(settingType, true).value();
+				int valueInt = graphicsSettings.BoostPerformance.Get(settingType, true).value();
 
 				//Set setting value
-				slider_RadeonBoost_MinResolution().Value(valueInt);
+				combobox_RadeonBoost_Performance().SelectedIndex(valueInt);
 
 				//Set hint value
-				std::wstring valueHint = number_to_wstring(valueInt) + L"%";
-				textblock_RadeonBoost_MinResolution_Value().Text(valueHint);
+				std::wstring valueHint = ADL_BOOST_PERFORMANCE_STRING[valueInt];
+				textblock_RadeonBoost_Performance_Value().Text(valueHint);
 			}
 			else
 			{
 				//Set hint value
-				textblock_RadeonBoost_MinResolution_Value().Text(L"");
+				textblock_RadeonBoost_Performance_Value().Text(L"");
 
 				//Enable or disable interface
-				textbox_RadeonBoost_MinResolution().IsEnabled(false);
-				slider_RadeonBoost_MinResolution().IsEnabled(false);
+				combobox_RadeonBoost_Performance().IsEnabled(false);
 			}
 
 			//Radeon Frame Rate Target Control - Enabled

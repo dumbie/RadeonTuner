@@ -20,7 +20,7 @@ struct GraphicsSettings
 	AdlSettingInt FrtcEnabled;
 	AdlSettingInt FrtcFrameRateTarget;
 	AdlSettingInt BoostMode;
-	AdlSettingInt BoostMinResolution;
+	AdlSettingInt BoostPerformance;
 	AdlSettingInt RisEnabled;
 	AdlSettingInt RisDesktopEnabled;
 	AdlSettingInt RisSharpeningDegree;
@@ -71,7 +71,7 @@ struct GraphicsSettings
 		FrtcEnabled.Current = FrtcEnabled.Default;
 		FrtcFrameRateTarget.Current = FrtcFrameRateTarget.Default;
 		BoostMode.Current = BoostMode.Default;
-		BoostMinResolution.Current = BoostMinResolution.Default;
+		BoostPerformance.Current = BoostPerformance.Default;
 		RisEnabled.Current = RisEnabled.Default;
 		RisDesktopEnabled.Current = RisDesktopEnabled.Default;
 		RisSharpeningDegree.Current = RisSharpeningDegree.Default;
@@ -96,5 +96,5 @@ struct GraphicsSettings
 		FsrDisableMLSwapchain.Current = FsrDisableMLSwapchain.Default;
 	}
 
-	NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(GraphicsSettings, DeviceId, Application, DeLagEnabled.Current, MfgRatio.Current, FsrOverride.Current, MlfiOverride.Current, MfgOverride.Current, MldOverride.Current, NrcOverride.Current, FsrOvrDLLPath.Current, FsrShowInformation.Current, FsrDisableMLSwapchain.Current, ChillEnabled.Current, ChillMinFps.Current, ChillMaxFps.Current, FrtcEnabled.Current, FrtcFrameRateTarget.Current, BoostMode.Current, BoostMinResolution.Current, RisEnabled.Current, RisDesktopEnabled.Current, RisSharpeningDegree.Current, RisVersion.Version, VerticalSync.Current, EnhancedSync.Current, OpenGLTripleBuffering.Current, AntiAliasingOverride.Current, AntiAliasingMethod.Current, AntiAliasingLevel.Current, AntiAliasingEnhancedQuality.Current, AntiAliasingMorphological.Current, AnisotropicOverride.Current, TextureFilteringQuality.Current, SurfaceFormatOptimization.Current, OpenGL10BitPixelFormat.Current, TessellationMode.Current, TessellationLevel.Current, FrameGenEnabled.Current, FrameGenAlgorithm.Current)
+	NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(GraphicsSettings, DeviceId, Application, DeLagEnabled.Current, MfgRatio.Current, FsrOverride.Current, MlfiOverride.Current, MfgOverride.Current, MldOverride.Current, NrcOverride.Current, FsrOvrDLLPath.Current, FsrShowInformation.Current, FsrDisableMLSwapchain.Current, ChillEnabled.Current, ChillMinFps.Current, ChillMaxFps.Current, FrtcEnabled.Current, FrtcFrameRateTarget.Current, BoostMode.Current, BoostPerformance.Current, RisEnabled.Current, RisDesktopEnabled.Current, RisSharpeningDegree.Current, RisVersion.Version, VerticalSync.Current, EnhancedSync.Current, OpenGLTripleBuffering.Current, AntiAliasingOverride.Current, AntiAliasingMethod.Current, AntiAliasingLevel.Current, AntiAliasingEnhancedQuality.Current, AntiAliasingMorphological.Current, AnisotropicOverride.Current, TextureFilteringQuality.Current, SurfaceFormatOptimization.Current, OpenGL10BitPixelFormat.Current, TessellationMode.Current, TessellationLevel.Current, FrameGenEnabled.Current, FrameGenAlgorithm.Current)
 };

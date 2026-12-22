@@ -541,7 +541,7 @@ namespace winrt::RadeonTuner::implementation
 			}
 			catch (...) {}
 
-			//Radeon Boost
+			//Radeon Boost - Algorithm
 			try
 			{
 				if (targetSettings.BoostMode.Get(settingGet).has_value())
@@ -627,20 +627,38 @@ namespace winrt::RadeonTuner::implementation
 			}
 			catch (...) {}
 
-			//Radeon Boost - Minimum Resolution
+			//Radeon Boost - Performance
 			try
 			{
-				if (targetSettings.BoostMinResolution.Get(settingGet).has_value())
+				if (targetSettings.BoostPerformance.Get(settingGet).has_value())
 				{
 					//Get value
-					auto newValue = targetSettings.BoostMinResolution.Get(settingGet).value();
+					auto newValue = targetSettings.BoostPerformance.Get(settingGet).value();
+
+					//Enumeration index correction
+					int setValue = 84;
+					if (newValue == 0)
+					{
+						//Quality
+						setValue = 84;
+					}
+					else if (newValue == 1)
+					{
+						//Balanced
+						setValue = 68;
+					}
+					else if (newValue == 2)
+					{
+						//Performance
+						setValue = 50;
+					}
 
 					//Check application type
 					if (targetSettings.Global())
 					{
 						//Set setting
 						ADL_BOOST_SETTINGSX4 adlSettings{};
-						adlSettings.GlobalMinRes = newValue;
+						adlSettings.GlobalMinRes = setValue;
 
 						ADL_BOOST_NOTIFICATION_REASONX4 adlNotificationReason{};
 						adlNotificationReason.GlobalMinResChanged = true;
@@ -658,7 +676,7 @@ namespace winrt::RadeonTuner::implementation
 						adlAppProperty0.Name = L"Bst_MaxScale";
 						AdlAppPropertyValue adlAppPropertyValue0{};
 						adlAppPropertyValue0.GpuId = gpuUniqueIdentifierHex;
-						adlAppPropertyValue0.Value = number_to_wstring(newValue);
+						adlAppPropertyValue0.Value = number_to_wstring(setValue);
 						adlAppProperty0.Values = { adlAppPropertyValue0 };
 						adlAppProperties.push_back(adlAppProperty0);
 					}

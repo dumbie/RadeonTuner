@@ -64,14 +64,14 @@ const std::vector<std::wstring> ADL_FSR_LATENCY_REDUCTION_LEVEL =
 	L"Level 1", L"Level 2"
 };
 
-const std::vector<std::wstring> ADL_BOOST2_ALGORITHM =
+const std::vector<std::wstring> ADL_BOOST2_ALGORITHM_STRING =
 {
 	L"Disabled", L"Input-Based", L"Scene-Based", L"Multi-Modal"
 };
 
-const std::vector<std::wstring> ADL_BOOST_PERFORMANCE_MODE =
+const std::vector<std::wstring> ADL_BOOST_PERFORMANCE_STRING =
 {
-	L"Quality", L"Performance"
+	L"Quality", L"Balanced", L"Performance"
 };
 
 const std::vector<std::wstring> ADL_FREESYNC_MODE =

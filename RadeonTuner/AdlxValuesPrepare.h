@@ -191,13 +191,23 @@ namespace winrt::RadeonTuner::implementation
 				}
 			}
 
-			//List all Radeon Boost modes
+			//List all Radeon Boost Algorithm modes
 			{
-				auto itemCollection = combobox_RadeonBoost().Items();
-				UINT appendCount = ADL_BOOST2_ALGORITHM.size();
+				auto itemCollection = combobox_RadeonBoost_Algorithm().Items();
+				UINT appendCount = ADL_BOOST2_ALGORITHM_STRING.size();
 				for (UINT i = 0; i < appendCount; i++)
 				{
-					itemCollection.Append(box_value(ADL_BOOST2_ALGORITHM[i]));
+					itemCollection.Append(box_value(ADL_BOOST2_ALGORITHM_STRING[i]));
+				}
+			}
+
+			//List all Radeon Boost Performance modes
+			{
+				auto itemCollection = combobox_RadeonBoost_Performance().Items();
+				UINT appendCount = ADL_BOOST_PERFORMANCE_STRING.size();
+				for (UINT i = 0; i < appendCount; i++)
+				{
+					itemCollection.Append(box_value(ADL_BOOST_PERFORMANCE_STRING[i]));
 				}
 			}
 

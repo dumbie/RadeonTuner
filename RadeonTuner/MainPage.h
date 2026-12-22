@@ -249,7 +249,6 @@ namespace winrt::RadeonTuner::implementation
 		void slider_Display_Contrast_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
 		void slider_Display_Saturation_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
 		void toggleswitch_FsrLatencyReduction_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
-		void slider_RadeonBoost_MinResolution_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
 		void toggleswitch_RadeonImageSharpening1_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
 		void slider_RadeonImageSharpening1_Sharpening_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
 		void toggleswitch_RadeonImageSharpening2_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
@@ -278,7 +277,8 @@ namespace winrt::RadeonTuner::implementation
 		void toggleswitch_Window_Top_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
 		winrt::IAsyncAction button_Update_Check_Click(IInspectable const& sender, RoutedEventArgs const& e);
 		winrt::IAsyncAction button_Update_Launch_Click(IInspectable const& sender, RoutedEventArgs const& e);
-		void button_Fps_Overlayer_Click(IInspectable const& sender, RoutedEventArgs const& e);
+		void button_Get_FpsOverlayer_Click(IInspectable const& sender, RoutedEventArgs const& e);
+		void button_Get_ScreenCapy_Click(IInspectable const& sender, RoutedEventArgs const& e);
 		void toggleswitch_Fan_Zero_Rpm_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
 		void slider_Core_Min_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
 		void slider_Core_Max_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
@@ -380,7 +380,8 @@ namespace winrt::RadeonTuner::implementation
 		winrt::IAsyncAction button_Display_Apply_Click(IInspectable const& sender, RoutedEventArgs const& e);
 		winrt::IAsyncAction button_Graphics_Apply_Click(IInspectable const& sender, RoutedEventArgs const& e);
 		void button_Eyefinity_Manage_Click(IInspectable const& sender, RoutedEventArgs const& e);
-		void combobox_RadeonBoost_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);
+		void combobox_RadeonBoost_Algorithm_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);
+		void combobox_RadeonBoost_Performance_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);
 		void combobox_Display_FreeSyncMode_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);
 		void toggleswitch_FsrShowInformation_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
 		winrt::IAsyncAction toggleswitch_SkipSupportCheckGraphics_Toggled(IInspectable const& sender, RoutedEventArgs const& e);

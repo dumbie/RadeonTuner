@@ -204,7 +204,7 @@ namespace winrt::RadeonTuner::implementation
 				if (skipSupportCheckGraphicsBool)
 				{
 					graphicsSettings.BoostMode.Support = true;
-					graphicsSettings.BoostMinResolution.Support = true;
+					graphicsSettings.BoostPerformance.Support = true;
 				}
 				else
 				{
@@ -214,7 +214,7 @@ namespace winrt::RadeonTuner::implementation
 					if (adl_Res0 == ADL_OK)
 					{
 						graphicsSettings.BoostMode.Support = true;
-						graphicsSettings.BoostMinResolution.Support = true;
+						graphicsSettings.BoostPerformance.Support = true;
 					}
 				}
 			}

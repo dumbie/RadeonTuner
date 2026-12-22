@@ -85,18 +85,17 @@ namespace winrt::RadeonTuner::implementation
 				combobox_FrameGenAlgorithm().SelectedIndex(graphicsSettings.FrameGenAlgorithm.Get(settingType).value());
 			}
 
-			//Radeon Boost
+			//Radeon Boost - Algorithm
 			if (graphicsSettings.BoostMode.Get(settingType).has_value())
 			{
-				combobox_RadeonBoost().SelectedIndex(graphicsSettings.BoostMode.Get(settingType).value());
-				textbox_RadeonBoost_MinResolution().IsEnabled(graphicsSettings.BoostMode.Get(settingType).value());
-				slider_RadeonBoost_MinResolution().IsEnabled(graphicsSettings.BoostMode.Get(settingType).value());
+				combobox_RadeonBoost_Algorithm().SelectedIndex(graphicsSettings.BoostMode.Get(settingType).value());
+				combobox_RadeonBoost_Performance().IsEnabled(graphicsSettings.BoostMode.Get(settingType).value());
 			}
 
-			//Radeon Boost - Minimum Resolution
-			if (graphicsSettings.BoostMinResolution.Get(settingType).has_value())
+			//Radeon Boost - Performance
+			if (graphicsSettings.BoostPerformance.Get(settingType).has_value())
 			{
-				slider_RadeonBoost_MinResolution().Value(graphicsSettings.BoostMinResolution.Get(settingType).value());
+				combobox_RadeonBoost_Performance().SelectedIndex(graphicsSettings.BoostPerformance.Get(settingType).value());
 			}
 
 			//Radeon Frame Rate Target Control - Enabled

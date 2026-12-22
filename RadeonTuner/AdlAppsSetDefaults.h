@@ -117,7 +117,7 @@ namespace winrt::RadeonTuner::implementation
 				adlAppProperties.push_back(adlAppProperty0);
 			}
 
-			//Radeon Boost
+			//Radeon Boost - Algorithm
 			{
 				AdlAppProperty adlAppProperty0{};
 				adlAppProperty0.Name = L"Bst_PFEnable";
@@ -128,13 +128,30 @@ namespace winrt::RadeonTuner::implementation
 				adlAppProperties.push_back(adlAppProperty0);
 			}
 
-			//Radeon Boost Minimum Resolution
+			//Radeon Boost - Performance
 			{
+				int newValue = graphicsSettings.BoostPerformance.Default.value();
+
+				//Enumeration index correction
+				std::wstring setValue = L"84";
+				if (newValue == 0)
+				{
+					setValue = L"84";
+				}
+				else if (newValue == 1)
+				{
+					setValue = L"68";
+				}
+				else if (newValue == 2)
+				{
+					setValue = L"50";
+				}
+
 				AdlAppProperty adlAppProperty0{};
 				adlAppProperty0.Name = L"Bst_MaxScale";
 				AdlAppPropertyValue adlAppPropertyValue0{};
 				adlAppPropertyValue0.GpuId = adl_Gpu_UniqueIdentifierHex;
-				adlAppPropertyValue0.Value = number_to_wstring(graphicsSettings.BoostMinResolution.Default.value());
+				adlAppPropertyValue0.Value = setValue;
 				adlAppProperty0.Values = { adlAppPropertyValue0 };
 				adlAppProperties.push_back(adlAppProperty0);
 			}

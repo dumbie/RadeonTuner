@@ -39,14 +39,14 @@ namespace winrt::RadeonTuner::implementation
 				if (settingsProfile.AntiAliasingOverride.Current.value() != settingsAdl.AntiAliasingOverride.Current.value()) { return false; }
 			}
 
-			if (settingsProfile.BoostMinResolution.Current.has_value() && settingsAdl.BoostMinResolution.Current.has_value() && settingsAdl.BoostMinResolution.Support)
-			{
-				if (settingsProfile.BoostMinResolution.Current.value() != settingsAdl.BoostMinResolution.Current.value()) { return false; }
-			}
-
 			if (settingsProfile.BoostMode.Current.has_value() && settingsAdl.BoostMode.Current.has_value() && settingsAdl.BoostMode.Support)
 			{
 				if (settingsProfile.BoostMode.Current.value() != settingsAdl.BoostMode.Current.value()) { return false; }
+			}
+
+			if (settingsProfile.BoostPerformance.Current.has_value() && settingsAdl.BoostPerformance.Current.has_value() && settingsAdl.BoostPerformance.Support)
+			{
+				if (settingsProfile.BoostPerformance.Current.value() != settingsAdl.BoostPerformance.Current.value()) { return false; }
 			}
 
 			if (settingsProfile.ChillEnabled.Current.has_value() && settingsAdl.ChillEnabled.Current.has_value() && settingsAdl.ChillEnabled.Support)

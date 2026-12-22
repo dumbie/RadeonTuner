@@ -245,7 +245,8 @@
                         <VariableSizedWrapGrid x:Name="stackpanel_Information_Buttons" ItemWidth="155" ItemHeight="42" Margin="5,0,5,0" Orientation="Horizontal">
                             <Button x:Name="button_Website_Project" Content="Visit Project Website" Width="150" Style="{ThemeResource ApplicationButton}" Click="button_Website_Project_Click"/>
                             <Button x:Name="button_Website_Donation" Content="Open Donation Page" Width="150" Style="{ThemeResource ApplicationButton}" Click="button_Website_Donation_Click"/>
-                            <Button x:Name="button_Fps_Overlayer" Content="Get FpsOverlayer" Width="150" Style="{ThemeResource ApplicationButton}" Click="button_Fps_Overlayer_Click"/>
+                            <Button x:Name="button_Get_FpsOverlayer" Content="Get FpsOverlayer" Width="150" Style="{ThemeResource ApplicationButton}" Click="button_Get_FpsOverlayer_Click"/>
+                            <Button x:Name="button_Get_ScreenCapy" Content="Get ScreenCapy" Width="150" Style="{ThemeResource ApplicationButton}" Click="button_Get_ScreenCapy_Click"/>
                             <Button x:Name="button_Check_Update" Content="Check For Update" Width="150" Style="{ThemeResource ApplicationButton}" Click="button_Update_Check_Click"/>
                         </VariableSizedWrapGrid>
                     </Grid>
@@ -517,23 +518,15 @@
                                                 <Image Source="{ThemeResource ThemeImageExperimental}" Width="20" Height="20" ToolTipService.ToolTip="This is an experimental setting used for testing purposes."/>
                                                 <Image x:Name="image_RadeonBoost_Status" Visibility="Collapsed" Source="/Assets/StatusEnabled.png" Width="24" Height="24" ToolTipService.ToolTip="..."/>
                                                 <TextBlock Margin="10,0,0,0" Text="Radeon Boost 2" VerticalAlignment="Center"/>
-                                                <TextBlock Margin="5,0,0,0" x:Name="textblock_RadeonBoost_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>
+                                                <TextBlock Margin="5,0,0,0" x:Name="textblock_RadeonBoost_Algorithm_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>
                                             </StackPanel>
-                                            <ComboBox x:Name="combobox_RadeonBoost" Margin="0,5,0,0" Width="300" SelectionChanged="combobox_RadeonBoost_SelectionChanged" Style="{ThemeResource ApplicationComboBox}"/>
+                                            <ComboBox x:Name="combobox_RadeonBoost_Algorithm" Margin="0,5,0,0" Width="300" SelectionChanged="combobox_RadeonBoost_Algorithm_SelectionChanged" Style="{ThemeResource ApplicationComboBox}"/>
 
                                             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                                                <TextBlock Text="Minimum resolution" VerticalAlignment="Center"/>
-                                                <TextBlock Margin="5,0,0,0" x:Name="textblock_RadeonBoost_MinResolution_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>
+                                                <TextBlock Text="Performance Mode" VerticalAlignment="Center"/>
+                                                <TextBlock Margin="5,0,0,0" x:Name="textblock_RadeonBoost_Performance_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>
                                             </StackPanel>
-
-                                            <Grid Margin="0,5,0,0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBox Grid.Column="0" x:Name="textbox_RadeonBoost_MinResolution" Text="{Binding ElementName=slider_RadeonBoost_MinResolution, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
-                                                <Slider Grid.Column="1" x:Name="slider_RadeonBoost_MinResolution" Margin="10,0,10,0" ValueChanged="slider_RadeonBoost_MinResolution_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
-                                            </Grid>
+                                            <ComboBox x:Name="combobox_RadeonBoost_Performance" Margin="0,5,0,0" Width="300" SelectionChanged="combobox_RadeonBoost_Performance_SelectionChanged" Style="{ThemeResource ApplicationComboBox}"/>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>

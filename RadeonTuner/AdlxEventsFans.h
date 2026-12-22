@@ -125,6 +125,8 @@ namespace winrt::RadeonTuner::implementation
 			//Check if saving is disabled
 			if (disable_saving) { return; }
 
+			//Fix when changing values with textbox fan curve is not adapted
+
 			//Validate and update fan graph
 			std::function<void()> invokeVoid = [&]
 				{

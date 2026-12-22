@@ -21,11 +21,20 @@ namespace winrt::RadeonTuner::implementation
 		catch (...) {}
 	}
 
-	void MainPage::button_Fps_Overlayer_Click(IInspectable const& sender, RoutedEventArgs const& e)
+	void MainPage::button_Get_FpsOverlayer_Click(IInspectable const& sender, RoutedEventArgs const& e)
 	{
 		try
 		{
 			ShellExecuteW(0, 0, L"https://github.com/dumbie/FpsOverlayer", 0, 0, 0);
+		}
+		catch (...) {}
+	}
+
+	void MainPage::button_Get_ScreenCapy_Click(IInspectable const& sender, RoutedEventArgs const& e)
+	{
+		try
+		{
+			ShellExecuteW(0, 0, L"https://github.com/dumbie/ScreenCapy", 0, 0, 0);
 		}
 		catch (...) {}
 	}

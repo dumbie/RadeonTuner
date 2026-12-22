@@ -803,7 +803,7 @@ namespace winrt::RadeonTuner::implementation
 		catch (...) {}
 	}
 
-	void MainPage::combobox_RadeonBoost_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e)
+	void MainPage::combobox_RadeonBoost_Algorithm_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e)
 	{
 		try
 		{
@@ -821,13 +821,11 @@ namespace winrt::RadeonTuner::implementation
 			//Update interface
 			if (newValue)
 			{
-				textbox_RadeonBoost_MinResolution().IsEnabled(true);
-				slider_RadeonBoost_MinResolution().IsEnabled(true);
+				combobox_RadeonBoost_Performance().IsEnabled(true);
 			}
 			else
 			{
-				textbox_RadeonBoost_MinResolution().IsEnabled(false);
-				slider_RadeonBoost_MinResolution().IsEnabled(false);
+				combobox_RadeonBoost_Performance().IsEnabled(false);
 			}
 
 			//Update current value
@@ -836,7 +834,7 @@ namespace winrt::RadeonTuner::implementation
 		catch (...) {}
 	}
 
-	void MainPage::slider_RadeonBoost_MinResolution_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e)
+	void MainPage::combobox_RadeonBoost_Performance_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e)
 	{
 		try
 		{
@@ -844,14 +842,15 @@ namespace winrt::RadeonTuner::implementation
 			if (disable_saving) { return; }
 
 			//Get setting value
-			int newValue = (int)e.NewValue();
+			auto newSender = sender.as<ComboBox>();
+			int newValue = newSender.SelectedIndex();
 
 			//Adjust button colors
 			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
 			button_Graphics_Apply().Background(colorIgnored);
 
 			//Update current value
-			graphicsSettingsProfile.BoostMinResolution.Current = newValue;
+			graphicsSettingsProfile.BoostPerformance.Current = newValue;
 		}
 		catch (...) {}
 	}
