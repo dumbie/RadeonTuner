@@ -12,7 +12,7 @@ namespace winrt::RadeonTuner::implementation
 		try
 		{
 			//Select application source
-			std::vector<std::wstring> messageAnswers{ L"Executable file", L"Game from launcher", L"Running process", L"Cancel" };
+			std::vector<std::wstring> messageAnswers{ L"Executable file", L"Running process", L"Cancel" }; //L"Game from launcher", 
 			int messageResult = co_await ShowMessageBox(L"Add application", L"Select the source you want to add an application from.", messageAnswers);
 
 			//Show application picker
@@ -21,12 +21,12 @@ namespace winrt::RadeonTuner::implementation
 				//Show file dialog
 				co_return AdlAppPickerAddFile();
 			}
+			//else if (messageResult == 1)
+			//{
+			//	//Show launcher dialog
+			//	co_return co_await AdlAppPickerAddLauncher();
+			//}
 			else if (messageResult == 1)
-			{
-				//Show launcher dialog
-				co_return co_await AdlAppPickerAddLauncher();
-			}
-			else if (messageResult == 2)
 			{
 				//Show process dialog
 				co_return co_await AdlAppPickerAddProcess();
