@@ -42,6 +42,10 @@ When you are walking into any problems or a bug you can go to my help page at ht
 If you appreciate my projects and want to support me you can make a donation at https://donation.arnoldvink.com
 
 ## Changelog
+v0.76.0.0 (24-December-2026)
+- Added RDNA1 power voltage curve support.
+- Added textbox value input support.
+
 v0.75.0.0 (16-November-2026)
 - Added setting to disabled Multi-Plane Overlay (MPO)
 - Added option to use current system dark or light theme.
@@ -67,7 +71,7 @@ v0.50.0.0 (25-September-2026)
 
 v0.40.0.0 (1-September-2026)
 - Added display application profile support.
-- Graphic settings are now restored after driver reinstall.
+- Graphic settings are now stored after driver reinstall.
 - Added option to switch between FreeSync variable and static frame rate.
 - Added option to switch between Radeon Boost algorithms.
 - Added experimental setting to show FSR information in-game.
