@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "pch.h"
 #include "MainPage.h"
 #include "MainVariables.h"
@@ -405,6 +405,27 @@ namespace winrt::RadeonTuner::implementation
 			float fanSpeedEnd = fanSpeedMaximum - slider_Fan_Speed_4().Value();
 			float fanTempEnd = graphWidth;
 			fanPoints.Append(Point{ fanTempEnd, fanSpeedEnd });
+
+			//Update tooltips
+			std::wstring fanTemp0String = float_to_wstring(slider_Fan_Temp_0().Value(), 0);
+			std::wstring fanSpeed0String = float_to_wstring(slider_Fan_Speed_0().Value(), 0);
+			wstring_to_tooltip(ellipse_Fan_Point_0(), L"Fan Curve 1 (" + fanSpeed0String + L"% " + fanTemp0String + L"°C)");
+
+			std::wstring fanTemp1String = float_to_wstring(slider_Fan_Temp_1().Value(), 0);
+			std::wstring fanSpeed1String = float_to_wstring(slider_Fan_Speed_1().Value(), 0);
+			wstring_to_tooltip(ellipse_Fan_Point_1(), L"Fan Curve 2 (" + fanSpeed1String + L"% " + fanTemp1String + L"°C)");
+
+			std::wstring fanTemp2String = float_to_wstring(slider_Fan_Temp_2().Value(), 0);
+			std::wstring fanSpeed2String = float_to_wstring(slider_Fan_Speed_2().Value(), 0);
+			wstring_to_tooltip(ellipse_Fan_Point_2(), L"Fan Curve 3 (" + fanSpeed2String + L"% " + fanTemp2String + L"°C)");
+
+			std::wstring fanTemp3String = float_to_wstring(slider_Fan_Temp_3().Value(), 0);
+			std::wstring fanSpeed3String = float_to_wstring(slider_Fan_Speed_3().Value(), 0);
+			wstring_to_tooltip(ellipse_Fan_Point_3(), L"Fan Curve 4 (" + fanSpeed3String + L"% " + fanTemp3String + L"°C)");
+
+			std::wstring fanTemp4String = float_to_wstring(slider_Fan_Temp_4().Value(), 0);
+			std::wstring fanSpeed4String = float_to_wstring(slider_Fan_Speed_4().Value(), 0);
+			wstring_to_tooltip(ellipse_Fan_Point_4(), L"Fan Curve 5 (" + fanSpeed4String + L"% " + fanTemp4String + L"°C)");
 
 			//Set fan points to polyline
 			polyline_Fan_Lines_Profile().Points(fanPoints);
