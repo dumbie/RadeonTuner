@@ -2,6 +2,9 @@
 ![RadeonTuner](Screenshots/screenshot2.png)
 ![RadeonTuner](Screenshots/screenshot3.png)
 
+## Application Download
+You can download the application for free from the [releases](https://github.com/dumbie/RadeonTuner/releases) page.
+
 ## Application Description
 RadeonTuner is an easy to use alternative for the AMD Adrenalin Software for users that just want the basics and use the driver only software install type.
 
