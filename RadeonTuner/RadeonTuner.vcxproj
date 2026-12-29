@@ -192,6 +192,7 @@
     <ClInclude Include="SettingSave.h" />
     <ClInclude Include="SettingLoad.h" />
     <ClInclude Include="DisplaySettingsClass.h" />
+    <ClInclude Include="SettingValidate.h" />
     <ClInclude Include="SteamFuncAppInfo.h" />
     <ClInclude Include="SteamStructures.h" />
     <ClInclude Include="SteamFunctions.h" />

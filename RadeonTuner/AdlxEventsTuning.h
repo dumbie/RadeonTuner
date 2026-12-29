@@ -412,6 +412,8 @@ namespace winrt::RadeonTuner::implementation
 			auto newSender = sender.as<Slider>();
 			int newValue = (int)newSender.Value();
 
+			//Fix make sure textbox value is even
+
 			//Update current value
 			tuningFanSettingsProfile.MemoryMax.Current = newValue;
 		}
@@ -469,12 +471,17 @@ namespace winrt::RadeonTuner::implementation
 			//Check if saving is disabled
 			if (disable_saving) { return; }
 
-			//Validate voltage values
-			std::function<void()> invokeVoid = [&]
-				{
-					ValidatePowerVoltageCurveSettings();
-				};
-			AppVariables::App.DispatcherInvoke(invokeVoid);
+			//Get setting value
+			auto newSender = sender.as<Slider>();
+
+			//Validate power voltage curve sliders
+			std::vector<Slider> slidersVoltage =
+			{
+				slider_Power_Voltage1(),
+				slider_Power_Voltage2(),
+				slider_Power_Voltage3()
+			};
+			ValidateGroupSliders(slidersVoltage, newSender, 0);
 
 			//Adjust button colors
 			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
@@ -512,41 +519,6 @@ namespace winrt::RadeonTuner::implementation
 
 			//Update current value
 			tuningFanSettingsProfile.PowerTDC.Current = newValue;
-		}
-		catch (...) {}
-	}
-
-	void MainPage::ValidatePowerVoltageCurveSettings()
-	{
-		try
-		{
-			//Get setting value
-			int newValueCurve1 = (int)slider_Power_Voltage1().Value();
-			int newValueCurve2 = (int)slider_Power_Voltage2().Value();
-			int newValueCurve3 = (int)slider_Power_Voltage3().Value();
-
-			//Validate voltage curve
-			float voltageOffset = 0;
-			float voltageMax1 = newValueCurve2 - voltageOffset;
-			float voltageMin2 = newValueCurve1 + voltageOffset;
-			float voltageMax2 = newValueCurve3 - voltageOffset;
-			float voltageMin3 = newValueCurve2 + voltageOffset;
-			if (newValueCurve1 > voltageMax1)
-			{
-				slider_Power_Voltage1().Value(voltageMax1);
-			}
-			if (newValueCurve2 < voltageMin2)
-			{
-				slider_Power_Voltage2().Value(voltageMin2);
-			}
-			if (newValueCurve2 > voltageMax2)
-			{
-				slider_Power_Voltage2().Value(voltageMax2);
-			}
-			if (newValueCurve3 < voltageMin3)
-			{
-				slider_Power_Voltage3().Value(voltageMin3);
-			}
 		}
 		catch (...) {}
 	}

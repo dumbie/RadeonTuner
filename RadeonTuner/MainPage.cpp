@@ -94,6 +94,7 @@
 #include "SettingAdmin.h"
 #include "SettingSave.h"
 #include "SettingLoad.h"
+#include "SettingValidate.h"
 #include "SettingEnumerators.h"
 
 #include "AppPickerInterface.h"

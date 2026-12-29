@@ -719,7 +719,7 @@ namespace winrt::RadeonTuner::implementation
 		catch (...) {}
 	}
 
-	void MainPage::slider_RadeonChill_Min_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e)
+	void MainPage::slider_RadeonChill_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e)
 	{
 		try
 		{
@@ -727,48 +727,31 @@ namespace winrt::RadeonTuner::implementation
 			if (disable_saving) { return; }
 
 			//Get setting value
-			int minValue = (int)slider_RadeonChill_Min().Value();
-			int maxValue = (int)slider_RadeonChill_Max().Value();
+			auto newSender = sender.as<Slider>();
 
-			//Match values
-			if (minValue > maxValue)
+			//Validate Radeon Chill sliders
+			if (radeon_Chill_Linked)
 			{
-				slider_RadeonChill_Max().Value(minValue);
-			}
-
-			//Adjust button colors
-			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
-			button_Graphics_Apply().Background(colorIgnored);
-
-			//Update current value
-			graphicsSettingsProfile.ChillMinFps.Current = minValue;
-		}
-		catch (...) {}
-	}
-
-	void MainPage::slider_RadeonChill_Max_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e)
-	{
-		try
-		{
-			//Check if saving is disabled
-			if (disable_saving) { return; }
-
-			//Get setting value
-			int minValue = (int)slider_RadeonChill_Min().Value();
-			int maxValue = (int)slider_RadeonChill_Max().Value();
-
-			//Match values
-			if (radeon_Chill_Linked || maxValue < minValue)
-			{
+				double maxValue = slider_RadeonChill_Max().Value();
 				slider_RadeonChill_Min().Value(maxValue);
 			}
+			else
+			{
+				std::vector<Slider> slidersChill =
+				{
+					slider_RadeonChill_Min(),
+					slider_RadeonChill_Max()
+				};
+				ValidateGroupSliders(slidersChill, newSender, 0);
+			}
 
 			//Adjust button colors
 			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
 			button_Graphics_Apply().Background(colorIgnored);
 
 			//Update current value
-			graphicsSettingsProfile.ChillMaxFps.Current = maxValue;
+			graphicsSettingsProfile.ChillMinFps.Current = (int)slider_RadeonChill_Min().Value();
+			graphicsSettingsProfile.ChillMaxFps.Current = (int)slider_RadeonChill_Max().Value();
 		}
 		catch (...) {}
 	}

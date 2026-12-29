@@ -193,7 +193,7 @@ namespace winrt::RadeonTuner::implementation
 		void UpdateFanGraphGpu(TuningFanSettings tuningFanSettings);
 		void UpdateFanGraphProfile();
 		void UpdateFanControlModeInterface(TuningFanSettings tuningFanSettings);
-		void ValidateFanSettings();
+		void ValidateGroupSliders(const std::vector<Slider>& sliders, const Slider& sliderChanged, double offset);
 		winrt::IAsyncAction SettingLoad();
 		void SettingAdmin();
 		void SelectDefaultIndexes();
@@ -239,8 +239,7 @@ namespace winrt::RadeonTuner::implementation
 
 		void combobox_VerticalSync_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);
 		void toggleswitch_RadeonChill_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
-		void slider_RadeonChill_Min_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
-		void slider_RadeonChill_Max_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
+		void slider_RadeonChill_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
 		void button_RadeonChill_Link_Click(IInspectable const& sender, RoutedEventArgs const& e);
 		void toggleswitch_RadeonEnhancedSync_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
 		void combobox_Display_ColorDepth_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);
@@ -395,7 +394,6 @@ namespace winrt::RadeonTuner::implementation
 		void combobox_FanRangedCurve_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);
 		void toggleswitch_DisableMPO_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
 		void slider_Power_VoltageCurve_ValueChanged(IInspectable const& sender, RangeBaseValueChangedEventArgs const& e);
-		void ValidatePowerVoltageCurveSettings();
 	};
 }
 

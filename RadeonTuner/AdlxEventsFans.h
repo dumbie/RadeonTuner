@@ -93,18 +93,15 @@ namespace winrt::RadeonTuner::implementation
 			if (disable_saving) { return; }
 
 			//Get setting value
-			int minValue = (int)slider_Fan_Speed_Min().Value();
-			int maxValue = (int)slider_Fan_Speed_Max().Value();
+			auto newSender = sender.as<Slider>();
 
-			//Match values
-			if (minValue > maxValue)
+			//Validate fan ranged sliders
+			std::vector<Slider> slidersFanRanged =
 			{
-				slider_Fan_Speed_Max().Value(minValue);
-			}
-			if (maxValue < minValue)
-			{
-				slider_Fan_Speed_Min().Value(maxValue);
-			}
+				slider_Fan_Speed_Min(),
+				slider_Fan_Speed_Max()
+			};
+			ValidateGroupSliders(slidersFanRanged, newSender, 0);
 
 			//Adjust button colors
 			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
@@ -112,8 +109,8 @@ namespace winrt::RadeonTuner::implementation
 			button_Fan_Apply().Background(colorIgnored);
 
 			//Update current value
-			tuningFanSettingsProfile.FanSpeedMin.Current = minValue;
-			tuningFanSettingsProfile.FanSpeedMax.Current = maxValue;
+			tuningFanSettingsProfile.FanSpeedMin.Current = (int)slider_Fan_Speed_Min().Value();
+			tuningFanSettingsProfile.FanSpeedMax.Current = (int)slider_Fan_Speed_Max().Value();
 		}
 		catch (...) {}
 	}
@@ -125,15 +122,33 @@ namespace winrt::RadeonTuner::implementation
 			//Check if saving is disabled
 			if (disable_saving) { return; }
 
-			//Fix when changing values with textbox fan curve is not adapted
+			//Get setting value
+			auto newSender = sender.as<Slider>();
 
-			//Validate and update fan graph
-			std::function<void()> invokeVoid = [&]
-				{
-					ValidateFanSettings();
-					UpdateFanGraphProfile();
-				};
-			AppVariables::App.DispatcherInvoke(invokeVoid);
+			//Validate fan speed sliders
+			std::vector<Slider> slidersSpeed =
+			{
+				slider_Fan_Speed_0(),
+				slider_Fan_Speed_1(),
+				slider_Fan_Speed_2(),
+				slider_Fan_Speed_3(),
+				slider_Fan_Speed_4()
+			};
+			ValidateGroupSliders(slidersSpeed, newSender, 0);
+
+			//Validate fan temperature sliders
+			std::vector<Slider> slidersTemp =
+			{
+				slider_Fan_Temp_0(),
+				slider_Fan_Temp_1(),
+				slider_Fan_Temp_2(),
+				slider_Fan_Temp_3(),
+				slider_Fan_Temp_4()
+			};
+			ValidateGroupSliders(slidersTemp, newSender, 5);
+
+			//Update fan graph
+			UpdateFanGraphProfile();
 
 			//Adjust button colors
 			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
@@ -151,108 +166,6 @@ namespace winrt::RadeonTuner::implementation
 			tuningFanSettingsProfile.FanTemp2.Current = (int)slider_Fan_Temp_2().Value();
 			tuningFanSettingsProfile.FanTemp3.Current = (int)slider_Fan_Temp_3().Value();
 			tuningFanSettingsProfile.FanTemp4.Current = (int)slider_Fan_Temp_4().Value();
-		}
-		catch (...) {}
-	}
-
-	void MainPage::ValidateFanSettings()
-	{
-		try
-		{
-			//Fix cleanup and improve method
-
-			//Validate fan speed
-			float fanSpeed0 = slider_Fan_Speed_0().Value();
-			float fanSpeed1 = slider_Fan_Speed_1().Value();
-			float fanSpeed2 = slider_Fan_Speed_2().Value();
-			float fanSpeed3 = slider_Fan_Speed_3().Value();
-			float fanSpeed4 = slider_Fan_Speed_4().Value();
-
-			if (fanSpeed4 < fanSpeed3)
-			{
-				slider_Fan_Speed_4().Value(fanSpeed3);
-			}
-			if (fanSpeed3 < fanSpeed2)
-			{
-				slider_Fan_Speed_3().Value(fanSpeed2);
-			}
-			if (fanSpeed3 > fanSpeed4)
-			{
-				slider_Fan_Speed_3().Value(fanSpeed4);
-			}
-			if (fanSpeed2 < fanSpeed1)
-			{
-				slider_Fan_Speed_2().Value(fanSpeed1);
-			}
-			if (fanSpeed2 > fanSpeed3)
-			{
-				slider_Fan_Speed_2().Value(fanSpeed3);
-			}
-			if (fanSpeed1 < fanSpeed0)
-			{
-				slider_Fan_Speed_1().Value(fanSpeed0);
-			}
-			if (fanSpeed1 > fanSpeed2)
-			{
-				slider_Fan_Speed_1().Value(fanSpeed2);
-			}
-			if (fanSpeed0 > fanSpeed1)
-			{
-				slider_Fan_Speed_0().Value(fanSpeed1);
-			}
-
-			//Validate fan temperature
-			float fanTempOffset = 5;
-			float fanTemp0 = slider_Fan_Temp_0().Value();
-			float fanTemp1 = slider_Fan_Temp_1().Value();
-			float fanTemp2 = slider_Fan_Temp_2().Value();
-			float fanTemp3 = slider_Fan_Temp_3().Value();
-			float fanTemp4 = slider_Fan_Temp_4().Value();
-
-			float fanTempMax0 = fanTemp1 - fanTempOffset;
-			float fanTempMin1 = fanTemp0 + fanTempOffset;
-			float fanTempMax1 = fanTemp2 - fanTempOffset;
-			float fanTempMin2 = fanTemp1 + fanTempOffset;
-			float fanTempMax2 = fanTemp3 - fanTempOffset;
-			float fanTempMin3 = fanTemp2 + fanTempOffset;
-			float fanTempMax3 = fanTemp4 - fanTempOffset;
-			float fanTempMin4 = fanTemp3 + fanTempOffset;
-
-			if (fanTemp4 < fanTempMin4)
-			{
-				slider_Fan_Temp_4().Value(fanTempMin4);
-			}
-			if (fanTemp3 < fanTempMin3)
-			{
-				slider_Fan_Temp_3().Value(fanTempMin3);
-			}
-			if (fanTemp3 > fanTempMax3)
-			{
-				slider_Fan_Temp_3().Value(fanTempMax3);
-			}
-			if (fanTemp2 < fanTempMin2)
-			{
-				slider_Fan_Temp_2().Value(fanTempMin2);
-			}
-			if (fanTemp2 > fanTempMax2)
-			{
-				slider_Fan_Temp_2().Value(fanTempMax2);
-			}
-			if (fanTemp1 < fanTempMin1)
-			{
-				slider_Fan_Temp_1().Value(fanTempMin1);
-			}
-			if (fanTemp1 > fanTempMax1)
-			{
-				slider_Fan_Temp_1().Value(fanTempMax1);
-			}
-			if (fanTemp0 > fanTempMax0)
-			{
-				slider_Fan_Temp_0().Value(fanTempMax0);
-			}
-
-			//Set result
-			//AVDebugWriteLine("ADLX validated fan settings.");
 		}
 		catch (...) {}
 	}

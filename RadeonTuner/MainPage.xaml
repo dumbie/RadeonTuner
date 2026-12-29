@@ -475,9 +475,9 @@
                                                 <Image x:Name="image_RadeonChill_Link" Source="{ThemeResource ThemeImageUnlink}" Width="24" Height="24" Margin="2" ToolTipService.ToolTip="Match minimum and maximum when changing Radeon Chill to limit frames per second instead of adjusting."/>
                                             </Button>
                                             <TextBox Grid.Column="1" x:Name="textbox_RadeonChill_Min" Margin="10,0,0,0" Text="{Binding ElementName=slider_RadeonChill_Min, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
-                                            <Slider Grid.Column="2" x:Name="slider_RadeonChill_Min" Margin="10,0,0,0" ValueChanged="slider_RadeonChill_Min_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
+                                            <Slider Grid.Column="2" x:Name="slider_RadeonChill_Min" Margin="10,0,0,0" ValueChanged="slider_RadeonChill_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                             <TextBox Grid.Column="3" x:Name="textbox_RadeonChill_Max" Margin="10,0,0,0" Text="{Binding ElementName=slider_RadeonChill_Max, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{ThemeResource ApplicationTextBox}"/>
-                                            <Slider Grid.Column="4" x:Name="slider_RadeonChill_Max" Margin="10,0,10,0" ValueChanged="slider_RadeonChill_Max_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
+                                            <Slider Grid.Column="4" x:Name="slider_RadeonChill_Max" Margin="10,0,10,0" ValueChanged="slider_RadeonChill_ValueChanged" Style="{ThemeResource ApplicationSlider}"/>
                                         </Grid>
                                     </StackPanel>
                                 </Border>
