@@ -1340,12 +1340,27 @@
                                 <TextBlock Margin="0,10,0,0" Text="HDR Options" FontSize="20" FontWeight="Medium"/>
 
                                 <Border Margin="0,10,0,0" Padding="5" CornerRadius="8" Background="{ThemeResource ThemeBackgroundBrush}">
-                                    <!-- High Dynamic Range -->
-                                    <StackPanel Orientation="Horizontal">
-                                        <Image Source="{ThemeResource ThemeImageInformation}" Width="24" Height="24" ToolTipService.ToolTip="Enable High Dynamic Range for the display to enable a wider range of colors to improve visual quality."/>
-                                        <Image Source="/Assets/WarningOrange.png" Width="24" Height="24" ToolTipService.ToolTip="* This setting requires a High Dynamic Range compatible monitor.&#10;&#10;* HDR cannot be enabled when you are not using a 4:4:4 pixel format."/>
-                                        <ToggleSwitch x:Name="toggleswitch_Display_HdrEnabled" Margin="10,0,0,0" OffContent="High Dynamic Range" OnContent="High Dynamic Range" Toggled="toggleswitch_Display_HdrEnabled_Toggled"/>
-                                        <TextBlock Margin="5,0,0,0" x:Name="textblock_Display_HdrEnabled_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>
+                                    <StackPanel>
+                                        <!-- High Dynamic Range -->
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="{ThemeResource ThemeImageInformation}" Width="24" Height="24" ToolTipService.ToolTip="Enable High Dynamic Range for the display to enable a wider range of colors to improve visual quality."/>
+                                            <Image Source="/Assets/WarningOrange.png" Width="24" Height="24" ToolTipService.ToolTip="* This setting requires a High Dynamic Range compatible monitor.&#10;&#10;* HDR cannot be enabled when you are not using a 4:4:4 pixel format."/>
+                                            <ToggleSwitch x:Name="toggleswitch_Display_HdrEnabled" Margin="10,0,0,0" OffContent="High Dynamic Range" OnContent="High Dynamic Range" Toggled="toggleswitch_Display_HdrEnabled_Toggled"/>
+                                            <TextBlock Margin="5,0,0,0" x:Name="textblock_Display_HdrEnabled_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>
+                                        </StackPanel>
+
+                                        <Border Margin="0,10,0,0" CornerRadius="2" Height="2" Background="{ThemeResource ThemeBackgroundDarkBrush}" Opacity="0.30"/>
+
+                                        <!-- HDR Profile Type -->
+                                        <StackPanel Margin="0,10,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Image Source="/Assets/Information.png" Width="24" Height="24" ToolTipService.ToolTip="Change the display HDR Profile Type for optimal color accuracy when viewing HDR content."/>
+                                                <Image Source="/Assets/WarningOrange.png" Width="24" Height="24" ToolTipService.ToolTip="* This setting requires an AMD FreeSync Premium Pro compatible monitor."/>
+                                                <TextBlock Text="HDR Profile Type" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                                <TextBlock Margin="5,0,0,0" x:Name="textblock_Display_HdrProfileType_Value" Foreground="{ThemeResource ApplicationDimGrayBrush}" VerticalAlignment="Center" ToolTipService.ToolTip="Currently set to in driver"/>
+                                            </StackPanel>
+                                            <ComboBox x:Name="combobox_Display_HdrProfileType" Margin="0,5,0,0" Width="300" SelectionChanged="combobox_Display_HdrProfileType_SelectionChanged" Style="{ThemeResource ApplicationComboBox}"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
 

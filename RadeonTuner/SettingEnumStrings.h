@@ -48,9 +48,9 @@ const std::vector<std::wstring> ADL_DISPLAY_ORIENTATIONS =
 	L"Landscape (0°)", L"Portrait (90°)", L"Landscape (180°)", L"Portrait (270°)"
 };
 
-const std::vector<std::wstring> ADL_HDR_TYPE_PREFERENCE =
+const std::vector<std::wstring> ADL_HDR_TYPE_PREFERENCE_STRING =
 {
-	L"HDR10 Profile", L"AMD Premium Pro Profile"
+	L"AMD Premium Pro", L"HDR PQ (ST.2084)"
 };
 
 const std::vector<std::wstring> ADL_FSR_MULTIFRAMEGEN_RATIO =

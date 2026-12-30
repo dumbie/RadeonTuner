@@ -93,6 +93,14 @@ namespace winrt::RadeonTuner::implementation
 				}
 			}
 
+			if (!appProfileOnly)
+			{
+				if (settingsProfile.HdrProfileType.Current.has_value() && settingsAdl.HdrProfileType.Current.has_value() && settingsAdl.HdrProfileType.Support)
+				{
+					if (settingsProfile.HdrProfileType.Current.value() != settingsAdl.HdrProfileType.Current.value()) { return false; }
+				}
+			}
+
 			if (settingsProfile.Hue.Current.has_value() && settingsAdl.Hue.Current.has_value() && settingsAdl.Hue.Support)
 			{
 				if (settingsProfile.Hue.Current.value() != settingsAdl.Hue.Current.value()) { return false; }

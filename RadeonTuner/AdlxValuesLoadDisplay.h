@@ -72,6 +72,7 @@ namespace winrt::RadeonTuner::implementation
 				combobox_Display_RefreshRate().IsEnabled(false);
 				combobox_Display_Orientation().IsEnabled(false);
 				toggleswitch_Display_HdrEnabled().IsEnabled(false);
+				combobox_Display_HdrProfileType().IsEnabled(false);
 				toggleswitch_Display_VSR().IsEnabled(false);
 				toggleswitch_Display_GpuScaling().IsEnabled(false);
 				toggleswitch_Display_IntegerScaling().IsEnabled(false);

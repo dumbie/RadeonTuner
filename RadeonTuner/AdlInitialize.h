@@ -923,6 +923,21 @@ namespace winrt::RadeonTuner::implementation
 				AVDebugWriteLine("Failed to init _ADL2_Display_HDRState_Set");
 			}
 
+			//Display - HDR Type Preference
+			_ADL2_Display_HdrTypePreference_Get = (ADL2_Display_HdrTypePreference_Get)GetProcAddress(hInstance, "ADL2_Display_HdrTypePreference_Get");
+			if (_ADL2_Display_HdrTypePreference_Get == NULL)
+			{
+				//Set result
+				AVDebugWriteLine("Failed to init _ADL2_Display_HdrTypePreference_Get");
+			}
+
+			_ADL2_Display_HdrTypePreference_Set = (ADL2_Display_HdrTypePreference_Set)GetProcAddress(hInstance, "ADL2_Display_HdrTypePreference_Set");
+			if (_ADL2_Display_HdrTypePreference_Set == NULL)
+			{
+				//Set result
+				AVDebugWriteLine("Failed to init _ADL2_Display_HdrTypePreference_Set");
+			}
+
 			//Display - EDID
 			_ADL2_Display_EdidData_Get = (ADL2_Display_EdidData_Get)GetProcAddress(hInstance, "ADL2_Display_EdidData_Get");
 			if (_ADL2_Display_EdidData_Get == NULL)

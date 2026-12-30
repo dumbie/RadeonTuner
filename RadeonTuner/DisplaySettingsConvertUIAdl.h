@@ -34,6 +34,28 @@ namespace winrt::RadeonTuner::implementation
 				toggleswitch_Display_HdrEnabled().IsEnabled(false);
 			}
 
+			//HDR Profile Type
+			if (displaySettings.HdrProfileType.Support && displaySettings.HdrProfileType.Get(settingType, true).has_value())
+			{
+				//Get setting
+				int valueInt = displaySettings.HdrProfileType.Get(settingType, true).value();
+
+				//Set setting value
+				combobox_Display_HdrProfileType().SelectedIndex(valueInt);
+
+				//Set hint value
+				std::wstring valueHint = ADL_HDR_TYPE_PREFERENCE_STRING[valueInt];
+				textblock_Display_HdrProfileType_Value().Text(valueHint);
+
+				//Enable or disable interface
+				combobox_Display_HdrProfileType().IsEnabled(true);
+			}
+			else
+			{
+				//Enable or disable interface
+				combobox_Display_HdrProfileType().IsEnabled(false);
+			}
+
 			//FreeSync Mode
 			if (displaySettings.FreeSyncMode.Support && displaySettings.FreeSyncMode.Get(settingType, true).has_value())
 			{

@@ -43,6 +43,25 @@ namespace winrt::RadeonTuner::implementation
 			}
 			catch (...) {}
 
+			//HDR Profile Type
+			try
+			{
+				int hdrProfileType = -1;
+				adl_Res0 = _ADL2_Display_HdrTypePreference_Get(adl_Context, adl_Display_AdapterIndex, adl_Display_DisplayIndex, &hdrProfileType);
+				if (adl_Res0 == ADL_OK)
+				{
+					//Set default
+					displaySettings.HdrProfileType.Default = 0;
+
+					//Set current
+					displaySettings.HdrProfileType.Current = hdrProfileType;
+
+					//Set support
+					displaySettings.HdrProfileType.Support = true;
+				}
+			}
+			catch (...) {}
+
 			//FreeSync Mode
 			try
 			{

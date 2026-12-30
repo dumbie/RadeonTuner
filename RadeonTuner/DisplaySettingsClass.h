@@ -7,6 +7,7 @@ struct DisplaySettings
 	std::optional<std::wstring> DeviceId;
 	std::optional<std::wstring> Application;
 	AdlSettingInt HdrEnabled;
+	AdlSettingInt HdrProfileType;
 	AdlSettingInt FreeSyncMode;
 	AdlSettingInt VsrEnabled;
 	AdlSettingInt GpuScalingEnabled;
@@ -50,6 +51,7 @@ struct DisplaySettings
 	{
 		//Settings
 		HdrEnabled.Current = HdrEnabled.Default;
+		HdrProfileType.Current = HdrProfileType.Default;
 		FreeSyncMode.Current = FreeSyncMode.Default;
 		VsrEnabled.Current = VsrEnabled.Default;
 		GpuScalingEnabled.Current = GpuScalingEnabled.Default;
@@ -80,5 +82,5 @@ struct DisplaySettings
 		EyefinityAutomatic.Current = EyefinityAutomatic.Default;
 	}
 
-	NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(DisplaySettings, DeviceId, Application, HdrEnabled.Current, FreeSyncMode.Current, VsrEnabled.Current, GpuScalingEnabled.Current, IntegerScalingEnabled.Current, ScalingMode.Current, VariBrightEnabled.Current, VariBrightLevel.Current, ColorDepth.Current, PixelFormat.Current, ColorEnhancement.Current, Brightness.Current, Contrast.Current, Saturation.Current, Hue.Current, ColorTemperatureControl.Current, ColorTemperatureKelvin.Current, CVDCControl.Current, CVDCProtanopia.Current, CVDCDeuteranopia.Current, CVDCTritanopia.Current, HDCPEnabled.Current, GammaControl.Current, GammaBase.Current, GammaRed.Current, GammaGreen.Current, GammaBlue.Current, EyefinityAutomatic.Current)
+	NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(DisplaySettings, DeviceId, Application, HdrEnabled.Current, HdrProfileType.Current, FreeSyncMode.Current, VsrEnabled.Current, GpuScalingEnabled.Current, IntegerScalingEnabled.Current, ScalingMode.Current, VariBrightEnabled.Current, VariBrightLevel.Current, ColorDepth.Current, PixelFormat.Current, ColorEnhancement.Current, Brightness.Current, Contrast.Current, Saturation.Current, Hue.Current, ColorTemperatureControl.Current, ColorTemperatureKelvin.Current, CVDCControl.Current, CVDCProtanopia.Current, CVDCDeuteranopia.Current, CVDCTritanopia.Current, HDCPEnabled.Current, GammaControl.Current, GammaBase.Current, GammaRed.Current, GammaGreen.Current, GammaBlue.Current, EyefinityAutomatic.Current)
 };

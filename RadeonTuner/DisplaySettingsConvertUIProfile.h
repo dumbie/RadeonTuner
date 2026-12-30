@@ -15,6 +15,12 @@ namespace winrt::RadeonTuner::implementation
 				toggleswitch_Display_HdrEnabled().IsOn(displaySettings.HdrEnabled.Get(settingType).value());
 			}
 
+			//HDR Profile Type
+			if (displaySettings.HdrProfileType.Get(settingType).has_value())
+			{
+				combobox_Display_HdrProfileType().SelectedIndex(displaySettings.HdrProfileType.Get(settingType).value());
+			}
+
 			//FreeSync Mode
 			if (displaySettings.FreeSyncMode.Get(settingType).has_value())
 			{

@@ -289,6 +289,16 @@ namespace winrt::RadeonTuner::implementation
 				}
 			}
 
+			//List all HDR Profile Types
+			{
+				auto itemCollection = combobox_Display_HdrProfileType().Items();
+				UINT appendCount = ADL_HDR_TYPE_PREFERENCE_STRING.size();
+				for (UINT i = 0; i < appendCount; i++)
+				{
+					itemCollection.Append(box_value(ADL_HDR_TYPE_PREFERENCE_STRING[i]));
+				}
+			}
+
 			//Set result
 			AVDebugWriteLine("ADL values prepared.");
 		}

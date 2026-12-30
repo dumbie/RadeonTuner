@@ -74,6 +74,23 @@ namespace winrt::RadeonTuner::implementation
 			}
 			catch (...) {}
 
+			//HDR Profile Type
+			try
+			{
+				//Get and match values
+				auto newValue = targetSettings.HdrProfileType.Get(settingGet).value();
+				auto currentValue = adlSettings.HdrProfileType.Current.value();
+				if (!appProfileOnly && newValue != currentValue)
+				{
+					//Set setting
+					adl_Res0 = _ADL2_Display_HdrTypePreference_Set(adl_Context, displayAdapterIndex, displayDisplayIndex, newValue);
+
+					//Delay to prevent no display issue
+					Sleep(200);
+				}
+			}
+			catch (...) {}
+
 			//FreeSync Mode and Frame Rate
 			//Note: You can manually set the FreeSync Rate by using static usecase and providing microhertz for example: 50000000 (50Hz)
 			//Note: You cannot get the currently set FreeSync Rate from the driver which makes the setting unreliable and seems to reset on reboot.

@@ -353,6 +353,7 @@ namespace winrt::RadeonTuner::implementation
 		winrt::IAsyncOperation<int> ShowMessageBox(std::wstring Question, std::wstring Description, std::vector<std::wstring> Answers);
 
 		void toggleswitch_Display_HdrEnabled_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
+		void combobox_Display_HdrProfileType_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);
 		winrt::IAsyncAction button_Multimedia_Reset_Click(IInspectable const& sender, RoutedEventArgs const& e);
 		void toggleswitch_FrameGenEnabled_Toggled(IInspectable const& sender, RoutedEventArgs const& e);
 		void combobox_FrameGenAlgorithm_SelectionChanged(IInspectable const& sender, SelectionChangedEventArgs const& e);

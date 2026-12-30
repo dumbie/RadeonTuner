@@ -353,6 +353,13 @@ inline ADL2_Display_HDRState_Get _ADL2_Display_HDRState_Get;
 typedef int (*ADL2_Display_HDRState_Set)(ADL_CONTEXT_HANDLE context, int iAdapterIndex, ADLDisplayID displayID, int iEnable);
 inline ADL2_Display_HDRState_Set _ADL2_Display_HDRState_Set;
 
+//Display - HDR Type Preference
+typedef int (*ADL2_Display_HdrTypePreference_Get)(ADL_CONTEXT_HANDLE context, int iAdapterIndex, int iDisplayIndex, int* iType);
+inline ADL2_Display_HdrTypePreference_Get _ADL2_Display_HdrTypePreference_Get;
+
+typedef int (*ADL2_Display_HdrTypePreference_Set)(ADL_CONTEXT_HANDLE context, int iAdapterIndex, int iDisplayIndex, int iType);
+inline ADL2_Display_HdrTypePreference_Set _ADL2_Display_HdrTypePreference_Set;
+
 //Display - EDID
 typedef int (*ADL2_Display_EdidData_Get)(ADL_CONTEXT_HANDLE context, int iAdapterIndex, int iDisplayIndex, ADLDisplayEDIDData* lpEDIDData);
 inline ADL2_Display_EdidData_Get _ADL2_Display_EdidData_Get;
