@@ -45,6 +45,9 @@ When you are walking into any problems or a bug you can go to my help page at ht
 If you appreciate my projects and want to support me you can make a donation at https://donation.arnoldvink.com
 
 ## Changelog
+v0.77.0.0 (1-January-2027)
+- Added HDR Profile Type display setting.
+
 v0.76.0.0 (24-December-2026)
 - Added RDNA1 power voltage curve support.
 - Added textbox value input support.
