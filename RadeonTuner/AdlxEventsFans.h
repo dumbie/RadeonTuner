@@ -101,7 +101,7 @@ namespace winrt::RadeonTuner::implementation
 				slider_Fan_Speed_Min(),
 				slider_Fan_Speed_Max()
 			};
-			ValidateGroupSliders(slidersFanRanged, newSender, 0);
+			ValidateSliderGrouped(slidersFanRanged, newSender, 0);
 
 			//Adjust button colors
 			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
@@ -134,7 +134,7 @@ namespace winrt::RadeonTuner::implementation
 				slider_Fan_Speed_3(),
 				slider_Fan_Speed_4()
 			};
-			ValidateGroupSliders(slidersSpeed, newSender, 0);
+			ValidateSliderGrouped(slidersSpeed, newSender, 0);
 
 			//Validate fan temperature sliders
 			std::vector<Slider> slidersTemp =
@@ -145,7 +145,7 @@ namespace winrt::RadeonTuner::implementation
 				slider_Fan_Temp_3(),
 				slider_Fan_Temp_4()
 			};
-			ValidateGroupSliders(slidersTemp, newSender, 5);
+			ValidateSliderGrouped(slidersTemp, newSender, 5);
 
 			//Update fan graph
 			UpdateFanGraphProfile();

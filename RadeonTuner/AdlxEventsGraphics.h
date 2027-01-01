@@ -742,7 +742,7 @@ namespace winrt::RadeonTuner::implementation
 					slider_RadeonChill_Min(),
 					slider_RadeonChill_Max()
 				};
-				ValidateGroupSliders(slidersChill, newSender, 0);
+				ValidateSliderGrouped(slidersChill, newSender, 0);
 			}
 
 			//Adjust button colors

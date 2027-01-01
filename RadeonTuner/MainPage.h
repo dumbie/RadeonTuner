@@ -193,12 +193,15 @@ namespace winrt::RadeonTuner::implementation
 		void UpdateFanGraphGpu(TuningFanSettings tuningFanSettings);
 		void UpdateFanGraphProfile();
 		void UpdateFanControlModeInterface(TuningFanSettings tuningFanSettings);
-		void ValidateGroupSliders(const std::vector<Slider>& sliders, const Slider& sliderChanged, double offset);
 		winrt::IAsyncAction SettingLoad();
 		void SettingAdmin();
 		void SelectDefaultIndexes();
 		void ShowExperimentalSettings(BOOL silent);
 		void ShowNotification(std::wstring text);
+
+		double ValidateSliderStepFrequencySnap(const Slider& sliderChanged, std::optional<double> valueCustom);
+		void ValidateSliderGrouped(const std::vector<Slider>& sliders, const Slider& sliderChanged, double offset);
+		void textbox_SliderBindingConfirm_PreviewKeyUp(IInspectable const& sender, KeyRoutedEventArgs const& e);
 
 		RADT_THEME_STYLE_ENUM ThemeGetStyle();
 		void ThemeAdjustStyle();

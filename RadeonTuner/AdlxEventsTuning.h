@@ -481,7 +481,7 @@ namespace winrt::RadeonTuner::implementation
 				slider_Power_Voltage2(),
 				slider_Power_Voltage3()
 			};
-			ValidateGroupSliders(slidersVoltage, newSender, 0);
+			ValidateSliderGrouped(slidersVoltage, newSender, 0);
 
 			//Adjust button colors
 			SolidColorBrush colorIgnored = Application::Current().Resources().Lookup(box_value(L"ApplicationIgnoredBrush")).as<SolidColorBrush>();
